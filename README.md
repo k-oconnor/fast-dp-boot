@@ -33,6 +33,25 @@ On 100 identical private releases, the deconvolved CI endpoints match R within
 5.6e-16. A separate 1,000-trial simulation achieved 89.5% coverage for nominal
 90% intervals. Full methods, limits and raw results are in
 [the matched comparison report](benchmarks/MATCHED_RESULTS.md).
+At mu=3 it stayed near 90% (90.2%). At mu=.3, where noise dominates, it became
+conservative (99.1%) and its width advantage narrowed; see
+[the privacy-level sweep](benchmarks/MU_SWEEP_RESULTS.md). Raising B makes this
+worse because calibrated per-replicate noise grows as sqrt(B). At mu=.3, coverage
+went from 95.0% at B=50 to 100% at B=1000. See
+[the replicate-count sweep](benchmarks/B_SWEEP_RESULTS.md). Larger n does help.
+At mu=.3 and n=10,000, coverage was 89.3% (B=50) and 90.6% (B=200), with
+deconvolution about 30% narrower than Algorithm 2. Near-nominal cells had
+noise-to-sampling ratio 1.125*sqrt(B)/(sqrt(n)*mu*sd(x)) <= 1.3; see
+[the sample-size sweep](benchmarks/N_SWEEP_RESULTS.md).
+On new seeds and three distributions (clipped normal, Bernoulli(0.4),
+Beta(2,5)), that rule classified 30 of 42 cells correctly. Distribution barely
+mattered at fixed ratio, but larger B tolerated a higher ratio; see
+[the noise-ratio validation](benchmarks/VALIDATION_RESULTS.md).
+A held-out test with rules frozen in advance (79 new configurations, 157,000
+trials) confirmed that B matters at fixed ratio while mu does not. A width model in
+both the ratio and B predicted coverage within about 1 point. Native arm64 throughput,
+scaling and memory measurements are in
+[the final benchmark report](benchmarks/FINAL_BENCHMARK_REPORT.md).
 
 ## Install and use
 
@@ -213,7 +232,20 @@ Vector confidence intervals are marginal, not simultaneous confidence regions.
 ## Validation and scope
 
 ```powershell
-python -m benchmarks.coverage --trials 1000
+python -m benchmarks.coverage --trials 1000        # --mu sets the privacy level (default 1.0)
+python -m benchmarks.coverage_mu_sweep --trials 1000
+python -m benchmarks.plot_coverage_mu_sweep        # needs matplotlib
+python -m benchmarks.coverage_b_sweep --trials 1000
+python -m benchmarks.plot_coverage_b_sweep         # needs matplotlib
+python -m benchmarks.coverage_n_sweep --trials 1000
+python -m benchmarks.plot_coverage_n_sweep         # needs matplotlib
+python -m benchmarks.coverage_validation --trials 1000
+python -m benchmarks.plot_coverage_validation      # needs matplotlib
+python -m benchmarks.coverage_heldout --jobs 8    # uses the frozen rules in coverage_rules_frozen.json
+python -m benchmarks.coverage_penalty_mechanism --trials 1000
+python -m benchmarks.plot_coverage_heldout         # needs matplotlib
+python -m benchmarks.throughput                    # throughput/scaling/memory; --backends numpy rust
+python -m benchmarks.plot_throughput               # needs matplotlib
 python -m benchmarks.matched_pipeline
 python -m benchmarks.deconvolution_scaling
 python -m benchmarks.matched_rust_pipeline --trials 20

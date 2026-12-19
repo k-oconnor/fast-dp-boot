@@ -24,3 +24,4 @@ include = ["dp_boot*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

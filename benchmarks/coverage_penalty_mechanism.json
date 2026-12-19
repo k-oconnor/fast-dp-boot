@@ -1,0 +1,467 @@
+{
+  "measured_at_utc": "2026-12-11T23:39:52.225394+00:00",
+  "seed": 20261213,
+  "mu": 0.5,
+  "trials": 1000,
+  "variants": {
+    "default": 0.1,
+    "scaled": "0.1*B/200",
+    "weak": 0.0001
+  },
+  "environment": {
+    "python": "3.12.2",
+    "implementation": "CPython",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M4 Pro",
+    "rosetta_translated": "0",
+    "logical_cpus": 14,
+    "memory_bytes": 25769803776,
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "thread_pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.23.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.21.dev",
+        "num_threads": 1
+      }
+    ]
+  },
+  "cells": [
+    {
+      "replicates": 50,
+      "target_r": 1.15,
+      "n": 1034,
+      "r": 1.1499283152026525,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.928,
+          "coverage_95_percent_interval": [
+            0.9101842508246495,
+            0.9432413124454371
+          ],
+          "width_over_oracle": 1.1592783264420554,
+          "width_over_oracle_se": 0.0055718851371173725,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.025,
+          "coverage": 0.876,
+          "coverage_95_percent_interval": [
+            0.8539601750293984,
+            0.8957968808047685
+          ],
+          "width_over_oracle": 0.9691042345493511,
+          "width_over_oracle_se": 0.005924333642062776,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.768,
+          "coverage_95_percent_interval": [
+            0.7405701695463301,
+            0.7938418621717704
+          ],
+          "width_over_oracle": 0.8670618262282763,
+          "width_over_oracle_se": 0.009155746487979448,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 100,
+      "target_r": 1.15,
+      "n": 2068,
+      "r": 1.1499283152026525,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.916,
+          "coverage_95_percent_interval": [
+            0.897057001008265,
+            0.9324472580294167
+          ],
+          "width_over_oracle": 1.06072993911492,
+          "width_over_oracle_se": 0.00402199861987167,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.05,
+          "coverage": 0.886,
+          "coverage_95_percent_interval": [
+            0.8646560869283921,
+            0.9050387180267165
+          ],
+          "width_over_oracle": 0.99054282512674,
+          "width_over_oracle_se": 0.004212589851440002,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.822,
+          "coverage_95_percent_interval": [
+            0.7968549468177594,
+            0.8452323577040775
+          ],
+          "width_over_oracle": 0.9218780986913472,
+          "width_over_oracle_se": 0.0062019048802998845,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 200,
+      "target_r": 1.15,
+      "n": 4135,
+      "r": 1.1500673549607572,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.897,
+          "coverage_95_percent_interval": [
+            0.8764770735985743,
+            0.915148634650077
+          ],
+          "width_over_oracle": 1.0162420163993253,
+          "width_over_oracle_se": 0.003052586505873693,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.1,
+          "coverage": 0.897,
+          "coverage_95_percent_interval": [
+            0.8764770735985743,
+            0.915148634650077
+          ],
+          "width_over_oracle": 1.0162420163993253,
+          "width_over_oracle_se": 0.003052586505873693,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.863,
+          "coverage_95_percent_interval": [
+            0.8401190348946238,
+            0.8837183105663994
+          ],
+          "width_over_oracle": 0.9682828474519065,
+          "width_over_oracle_se": 0.003999760618964516,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 400,
+      "target_r": 1.15,
+      "n": 8271,
+      "r": 1.1499978287777621,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.863,
+          "coverage_95_percent_interval": [
+            0.8401190348946238,
+            0.8837183105663994
+          ],
+          "width_over_oracle": 0.9881271911705023,
+          "width_over_oracle_se": 0.0022434407746204704,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.2,
+          "coverage": 0.875,
+          "coverage_95_percent_interval": [
+            0.8528930172212287,
+            0.8948702384454075
+          ],
+          "width_over_oracle": 1.0261418127264874,
+          "width_over_oracle_se": 0.0020994636909932385,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.848,
+          "coverage_95_percent_interval": [
+            0.8242275312668874,
+            0.8697017496750182
+          ],
+          "width_over_oracle": 0.9798833242713718,
+          "width_over_oracle_se": 0.0026602976114817956,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 800,
+      "target_r": 1.15,
+      "n": 16542,
+      "r": 1.1499978287777621,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.894,
+          "coverage_95_percent_interval": [
+            0.8732469912184323,
+            0.912397634930788
+          ],
+          "width_over_oracle": 0.9879759284041384,
+          "width_over_oracle_se": 0.0017014658582410972,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.4,
+          "coverage": 0.917,
+          "coverage_95_percent_interval": [
+            0.8981467032444306,
+            0.9333510681911584
+          ],
+          "width_over_oracle": 1.041776252369141,
+          "width_over_oracle_se": 0.0015061377440676732,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.898,
+          "coverage_95_percent_interval": [
+            0.8775548489339682,
+            0.9160645399595132
+          ],
+          "width_over_oracle": 0.9989316210322796,
+          "width_over_oracle_se": 0.00182996216403909,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 50,
+      "target_r": 1.9,
+      "n": 379,
+      "r": 1.8993781266206295,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.974,
+          "coverage_95_percent_interval": [
+            0.9621348775210785,
+            0.9829472136543785
+          ],
+          "width_over_oracle": 1.5496651854904013,
+          "width_over_oracle_se": 0.007215431801860772,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.025,
+          "coverage": 0.93,
+          "coverage_95_percent_interval": [
+            0.912383766510715,
+            0.9450284750808301
+          ],
+          "width_over_oracle": 1.2194940485585202,
+          "width_over_oracle_se": 0.006998279414312351,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.662,
+          "coverage_95_percent_interval": [
+            0.6317379065986053,
+            0.6913047013179059
+          ],
+          "width_over_oracle": 0.7733362620650157,
+          "width_over_oracle_se": 0.013711209302879807,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 100,
+      "target_r": 1.9,
+      "n": 758,
+      "r": 1.8993781266206293,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.977,
+          "coverage_95_percent_interval": [
+            0.9656876623873997,
+            0.9853654176750845
+          ],
+          "width_over_oracle": 1.3832232187255509,
+          "width_over_oracle_se": 0.004992831576388338,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.05,
+          "coverage": 0.957,
+          "coverage_95_percent_interval": [
+            0.9425137420380272,
+            0.9687088295439074
+          ],
+          "width_over_oracle": 1.2474741251868031,
+          "width_over_oracle_se": 0.005074985737515435,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.73,
+          "coverage_95_percent_interval": [
+            0.701332962534952,
+            0.7573058499123967
+          ],
+          "width_over_oracle": 0.817035666308482,
+          "width_over_oracle_se": 0.01175405320172913,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 200,
+      "target_r": 1.9,
+      "n": 1515,
+      "r": 1.9000048806804601,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.946,
+          "coverage_95_percent_interval": [
+            0.930125994422613,
+            0.9591766488739144
+          ],
+          "width_over_oracle": 1.268285967906577,
+          "width_over_oracle_se": 0.0035377365415360505,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.1,
+          "coverage": 0.946,
+          "coverage_95_percent_interval": [
+            0.930125994422613,
+            0.9591766488739144
+          ],
+          "width_over_oracle": 1.268285967906577,
+          "width_over_oracle_se": 0.0035377365415360505,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.777,
+          "coverage_95_percent_interval": [
+            0.7499048410849587,
+            0.802453306276928
+          ],
+          "width_over_oracle": 0.8707007440024473,
+          "width_over_oracle_se": 0.008915180314609139,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 400,
+      "target_r": 1.9,
+      "n": 3030,
+      "r": 1.90000488068046,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.939,
+          "coverage_95_percent_interval": [
+            0.9223292259508594,
+            0.9530221244589203
+          ],
+          "width_over_oracle": 1.1840886822366996,
+          "width_over_oracle_se": 0.002841542814089022,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.2,
+          "coverage": 0.96,
+          "coverage_95_percent_interval": [
+            0.9459273031806315,
+            0.9712723747141092
+          ],
+          "width_over_oracle": 1.284690233564121,
+          "width_over_oracle_se": 0.00262942068298795,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.829,
+          "coverage_95_percent_interval": [
+            0.8042047464024096,
+            0.8518401518168021
+          ],
+          "width_over_oracle": 0.9252025264607242,
+          "width_over_oracle_se": 0.006714312819581585,
+          "converged": 1000
+        }
+      }
+    },
+    {
+      "replicates": 800,
+      "target_r": 1.9,
+      "n": 6060,
+      "r": 1.9000048806804601,
+      "trials": 1000,
+      "variants": {
+        "default": {
+          "penalty": 0.1,
+          "coverage": 0.933,
+          "coverage_95_percent_interval": [
+            0.9156899628975511,
+            0.9477021635999548
+          ],
+          "width_over_oracle": 1.1199883791998473,
+          "width_over_oracle_se": 0.0021720843153362718,
+          "converged": 1000
+        },
+        "scaled": {
+          "penalty": 0.4,
+          "coverage": 0.962,
+          "coverage_95_percent_interval": [
+            0.9482128963780345,
+            0.972971184017025
+          ],
+          "width_over_oracle": 1.2938032467083163,
+          "width_over_oracle_se": 0.0018031433779924781,
+          "converged": 1000
+        },
+        "weak": {
+          "penalty": 0.0001,
+          "coverage": 0.862,
+          "coverage_95_percent_interval": [
+            0.8390570783887046,
+            0.8827864176914192
+          ],
+          "width_over_oracle": 0.9679428677859607,
+          "width_over_oracle_se": 0.004218125582224368,
+          "converged": 1000
+        }
+      }
+    }
+  ],
+  "notes": "Exploratory diagnostic; not part of the frozen held-out evaluation; the library's default penalty (0.1) is unchanged."
+}
