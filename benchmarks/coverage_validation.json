@@ -1,0 +1,6018 @@
+{
+  "measured_at_utc": "2026-12-11T22:30:50.891758+00:00",
+  "trials": 1000,
+  "seed": 20261211,
+  "rule": {
+    "threshold": 1.3,
+    "statement": "near nominal if r <= 1.3, overcover if r > 1.3",
+    "r_formula": "1.125*sqrt(B)/(sqrt(n)*mu*sigma_x)",
+    "observed_class": "95% Clopper-Pearson interval contains .90 -> near_nominal; lower bound > .90 -> overcover; upper bound < .90 -> undercover"
+  },
+  "arms": [
+    {
+      "replicates": 100,
+      "mu": 0.5
+    },
+    {
+      "replicates": 400,
+      "mu": 1.0
+    }
+  ],
+  "targets": [
+    0.8,
+    1.0,
+    1.2,
+    1.3,
+    1.4,
+    1.6,
+    2.0
+  ],
+  "distributions": {
+    "clipped_normal": {
+      "label": "clip(N(.5, 1), 0, 1)",
+      "mean": 0.5,
+      "variance": 0.1851283651467202,
+      "sd": 0.4302654589282298,
+      "discrete": false
+    },
+    "bernoulli": {
+      "label": "Bernoulli(0.4)",
+      "mean": 0.4,
+      "variance": 0.24,
+      "sd": 0.4898979485566356,
+      "discrete": true
+    },
+    "beta": {
+      "label": "Beta(2, 5)",
+      "mean": 0.2857142857142857,
+      "variance": 0.025510204081632654,
+      "sd": 0.15971914124998499,
+      "discrete": false
+    }
+  },
+  "reference_intervals": "(no privacy noise, data only):\n* oracle width = 2*z_.95*sigma_x/sqrt(n), from the known population sd; it\n  is the width a centered normal 90% interval for the mean needs, and the\n  denominator of all \"width / oracle\" ratios;\n* Wald interval per trial = mean(x) +/- z_.95 * sd(x, ddof=1)/sqrt(n); its\n  coverage shows what a standard non-private interval achieves on that data.",
+  "environment": {
+    "python": "3.11.7",
+    "implementation": "CPython",
+    "platform": "macOS-10.16-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "processor": "Apple M4 Pro",
+    "rosetta_translated": "1",
+    "logical_cpus": 14,
+    "memory_bytes": 25769803776,
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "thread_pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.21",
+        "num_threads": 1
+      }
+    ]
+  },
+  "confusion": {
+    "predicted_near_nominal": {
+      "undercover": 1,
+      "near_nominal": 16,
+      "overcover": 3
+    },
+    "predicted_overcover": {
+      "near_nominal": 8,
+      "overcover": 14
+    }
+  },
+  "rule_accuracy": {
+    "correct": 30,
+    "cells": 42
+  },
+  "exceptions": [
+    {
+      "distribution": "clipped_normal",
+      "n": 4273,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999808459350979,
+      "prediction": "near_nominal",
+      "observed": "undercover",
+      "coverage": 0.877
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.300040184093388,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.91
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.300040184093388,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.899
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1395,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.400099599390244,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.904
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1068,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.6001489423468005,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.916
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1465,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.199936005119545,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "coverage": 0.92
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1248,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.3000785849028806,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.908
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1076,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4001377388429832,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.902
+    },
+    {
+      "distribution": "beta",
+      "n": 13781,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.20001088450183,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "coverage": 0.919
+    },
+    {
+      "distribution": "beta",
+      "n": 11743,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.299978055481335,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "coverage": 0.932
+    },
+    {
+      "distribution": "beta",
+      "n": 10125,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.911
+    },
+    {
+      "distribution": "beta",
+      "n": 7752,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.5999951625313868,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "coverage": 0.917
+    }
+  ],
+  "cells": [
+    {
+      "distribution": "clipped_normal",
+      "n": 4273,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999808459350979,
+      "noise_sd": 0.0052656213433185115,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.02165345935148356,
+      "summary": {
+        "trials": 1000,
+        "n": 4273,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.986,
+          "mean_width": 0.031322213461892796,
+          "coverage_95_percent_interval": [
+            0.9766218439896855,
+            0.9923254984349795
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.877,
+          "mean_width": 0.02149228956641975,
+          "coverage_95_percent_interval": [
+            0.8550277613264315,
+            0.8967230903585774
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 986,
+        "deconvolution": 877
+      },
+      "nonprivate_wald": {
+        "covered": 897,
+        "coverage": 0.897,
+        "coverage_95_percent_interval": [
+          0.8764770735985743,
+          0.915148634650077
+        ],
+        "mean_width": 0.02165387822232439
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0017613960080780089,
+          "p10": 0.0017254539125133306,
+          "p90": 0.0019015246594790368
+        },
+        "fit_seconds": {
+          "median": 0.005668333498761058,
+          "p10": 0.005359883606433869,
+          "p90": 0.0062188577081542466
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001655619707889855,
+          "p10": 0.00015050003421492874,
+          "p90": 0.00021078747813589873
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.7667014617472887e-05,
+          "p10": 1.5959027223289013e-05,
+          "p90": 2.2837152937427162e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999808459350979,
+        "noise_sd_of_replicate_average": 0.0005265621343318511,
+        "noise_free_width": 0.021653459351483557,
+        "asymptotic": {
+          "center_error_sd": 0.006655992583476808,
+          "center_error_mean": -0.0004910666153216495,
+          "calibrated_width": 0.021896267083787856,
+          "width_sd": 0.0032778099540531663,
+          "width_quantiles": [
+            0.027265048236926482,
+            0.03130193366200068,
+            0.035595795497860655
+          ],
+          "mean_width_over_noise_free": 1.4465223756381818,
+          "missed_low": 4,
+          "missed_high": 10,
+          "plugin_width": 0.031477714342082574
+        },
+        "deconvolution": {
+          "center_error_sd": 0.006677089419275152,
+          "center_error_mean": -0.00034637510029380435,
+          "calibrated_width": 0.021965669497548065,
+          "width_sd": 0.0025388702393820163,
+          "width_quantiles": [
+            0.01844944269858595,
+            0.021306994100843024,
+            0.02490299990348428
+          ],
+          "mean_width_over_noise_free": 0.9925568574310615,
+          "missed_low": 49,
+          "missed_high": 74
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84901888,
+        "peak_rss_bytes": 220995584,
+        "traced_peak_per_trial_bytes": 6967140
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "undercover",
+      "rule_correct": false
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 4273,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999808459350979,
+      "noise_sd": 0.0052656213433185115,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.02165345935148356,
+      "summary": {
+        "trials": 1000,
+        "n": 4273,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.968,
+          "mean_width": 0.02829652394462702,
+          "coverage_95_percent_interval": [
+            0.9551240971649382,
+            0.9780111503946206
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.883,
+          "mean_width": 0.02102788648861984,
+          "coverage_95_percent_interval": [
+            0.8614425336097093,
+            0.9022709975049361
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 968,
+        "deconvolution": 883
+      },
+      "nonprivate_wald": {
+        "covered": 897,
+        "coverage": 0.897,
+        "coverage_95_percent_interval": [
+          0.8764770735985743,
+          0.915148634650077
+        ],
+        "mean_width": 0.02165387822232439
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.004924437991576269,
+          "p10": 0.004835033864947036,
+          "p90": 0.0050576621782965955
+        },
+        "fit_seconds": {
+          "median": 0.005961333517916501,
+          "p10": 0.005808536923723295,
+          "p90": 0.00639871732564643
+        },
+        "asymptotic_seconds": {
+          "median": 0.00016724999295547605,
+          "p10": 0.0001524957944639027,
+          "p90": 0.00021585060749202968
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.7417012713849545e-05,
+          "p10": 1.6041973140090704e-05,
+          "p90": 2.2457970771938562e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999808459350979,
+        "noise_sd_of_replicate_average": 0.0002632810671659256,
+        "noise_free_width": 0.021653459351483557,
+        "asymptotic": {
+          "center_error_sd": 0.006624150087375545,
+          "center_error_mean": -0.0004647220921549093,
+          "calibrated_width": 0.02179151459338115,
+          "width_sd": 0.001598800471761544,
+          "width_quantiles": [
+            0.026203012857863483,
+            0.028292118846841657,
+            0.030453915913303355
+          ],
+          "mean_width_over_noise_free": 1.306789990703648,
+          "missed_low": 10,
+          "missed_high": 22,
+          "plugin_width": 0.028436547391029958
+        },
+        "deconvolution": {
+          "center_error_sd": 0.006638164314131157,
+          "center_error_mean": -0.0003378180522071885,
+          "calibrated_width": 0.02183761729679693,
+          "width_sd": 0.0013349937459069022,
+          "width_quantiles": [
+            0.019284197126026824,
+            0.02104266717246983,
+            0.02273491515981251
+          ],
+          "mean_width_over_noise_free": 0.9711097957740016,
+          "missed_low": 48,
+          "missed_high": 69
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83976192,
+        "peak_rss_bytes": 186994688,
+        "traced_peak_per_trial_bytes": 27484740
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 2735,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.9999248690344783,
+      "noise_sd": 0.008226691042047532,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.027065438649180113,
+      "summary": {
+        "trials": 1000,
+        "n": 2735,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.985,
+          "mean_width": 0.04065119297168391,
+          "coverage_95_percent_interval": [
+            0.9753802999029655,
+            0.9915809502499656
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.917,
+          "mean_width": 0.027737329123538573,
+          "coverage_95_percent_interval": [
+            0.8981467032444306,
+            0.9333510681911584
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 985,
+        "deconvolution": 917
+      },
+      "nonprivate_wald": {
+        "covered": 925,
+        "coverage": 0.925,
+        "coverage_95_percent_interval": [
+          0.9068915530385004,
+          0.9405538717890046
+        ],
+        "mean_width": 0.027067946363363172
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0009092290420085192,
+          "p10": 0.0008768708095885814,
+          "p90": 0.0010263162897899748
+        },
+        "fit_seconds": {
+          "median": 0.0056901244970504194,
+          "p10": 0.0054820256016682835,
+          "p90": 0.006288754107663408
+        },
+        "asymptotic_seconds": {
+          "median": 0.000167958001838997,
+          "p10": 0.00014708400121890008,
+          "p90": 0.00023144097067415715
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.787504879757762e-05,
+          "p10": 1.570902531966567e-05,
+          "p90": 2.4921109434217216e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.9999248690344784,
+        "noise_sd_of_replicate_average": 0.0008226691042047532,
+        "noise_free_width": 0.027065438649180113,
+        "asymptotic": {
+          "center_error_sd": 0.007941808769180192,
+          "center_error_mean": 9.417281311891551e-05,
+          "calibrated_width": 0.02612622591708209,
+          "width_sd": 0.004484997287168302,
+          "width_quantiles": [
+            0.03482216990467311,
+            0.04073090854336811,
+            0.046495750534657675
+          ],
+          "mean_width_over_noise_free": 1.5019595100083607,
+          "missed_low": 7,
+          "missed_high": 8,
+          "plugin_width": 0.04073701955212442
+        },
+        "deconvolution": {
+          "center_error_sd": 0.007940061852493636,
+          "center_error_mean": 0.00031846775428460354,
+          "calibrated_width": 0.026120479072586366,
+          "width_sd": 0.0031502049750350893,
+          "width_quantiles": [
+            0.023723754168434964,
+            0.027672741889588126,
+            0.03183732674618604
+          ],
+          "mean_width_over_noise_free": 1.024824665990729,
+          "missed_low": 47,
+          "missed_high": 36
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83558400,
+        "peak_rss_bytes": 187207680,
+        "traced_peak_per_trial_bytes": 4485012
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 2735,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.9999248690344783,
+      "noise_sd": 0.008226691042047532,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.027065438649180113,
+      "summary": {
+        "trials": 1000,
+        "n": 2735,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.974,
+          "mean_width": 0.03609285626398828,
+          "coverage_95_percent_interval": [
+            0.9621348775210785,
+            0.9829472136543785
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.907,
+          "mean_width": 0.026412216387649807,
+          "coverage_95_percent_interval": [
+            0.887280582298373,
+            0.9242815973931352
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 974,
+        "deconvolution": 907
+      },
+      "nonprivate_wald": {
+        "covered": 925,
+        "coverage": 0.925,
+        "coverage_95_percent_interval": [
+          0.9068915530385004,
+          0.9405538717890046
+        ],
+        "mean_width": 0.027067946363363172
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0032078335352707654,
+          "p10": 0.003134021069854498,
+          "p90": 0.0033625871932599694
+        },
+        "fit_seconds": {
+          "median": 0.006088333466323093,
+          "p10": 0.005840412800898776,
+          "p90": 0.006668757670558989
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017539603868499398,
+          "p10": 0.00015340771060436963,
+          "p90": 0.00023496730718761683
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8416467355564237e-05,
+          "p10": 1.6286887694150208e-05,
+          "p90": 2.4749961448833345e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.9999248690344784,
+        "noise_sd_of_replicate_average": 0.0004113345521023766,
+        "noise_free_width": 0.027065438649180113,
+        "asymptotic": {
+          "center_error_sd": 0.007950774595036894,
+          "center_error_mean": 0.0001372354109904611,
+          "calibrated_width": 0.026155720859440113,
+          "width_sd": 0.0023996634352272637,
+          "width_quantiles": [
+            0.03300210326457164,
+            0.03612688412749901,
+            0.03914309053565012
+          ],
+          "mean_width_over_noise_free": 1.333540414098614,
+          "missed_low": 15,
+          "missed_high": 11,
+          "plugin_width": 0.03622654212824362
+        },
+        "deconvolution": {
+          "center_error_sd": 0.007961311704303089,
+          "center_error_mean": 0.00029779020750614473,
+          "calibrated_width": 0.026190384864228283,
+          "width_sd": 0.001912246441712638,
+          "width_quantiles": [
+            0.0240571442180338,
+            0.026388253841412995,
+            0.028919547477983462
+          ],
+          "mean_width_over_noise_free": 0.9758650775996164,
+          "missed_low": 49,
+          "missed_high": 44
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84180992,
+        "peak_rss_bytes": 171827200,
+        "traced_peak_per_trial_bytes": 17620212
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1899,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.200006373744866,
+      "noise_sd": 0.011848341232227487,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03248113922656811,
+      "summary": {
+        "trials": 1000,
+        "n": 1899,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.986,
+          "mean_width": 0.05006975073986152,
+          "coverage_95_percent_interval": [
+            0.9766218439896855,
+            0.9923254984349795
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.915,
+          "mean_width": 0.03486676352132154,
+          "coverage_95_percent_interval": [
+            0.8959680142216228,
+            0.9315427212290098
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 986,
+        "deconvolution": 915
+      },
+      "nonprivate_wald": {
+        "covered": 904,
+        "coverage": 0.904,
+        "coverage_95_percent_interval": [
+          0.8840333566371232,
+          0.9215479637525931
+        ],
+        "mean_width": 0.032479759121735494
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0006558744935318828,
+          "p10": 0.0006295369006693363,
+          "p90": 0.0007722412992734463
+        },
+        "fit_seconds": {
+          "median": 0.005503145512193441,
+          "p10": 0.005354913091287017,
+          "p90": 0.005826079205144196
+        },
+        "asymptotic_seconds": {
+          "median": 0.00015272898599505424,
+          "p10": 0.00014178691199049354,
+          "p90": 0.00018935473053716123
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.633400097489357e-05,
+          "p10": 1.5166995581239462e-05,
+          "p90": 2.0463101100176574e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.200006373744866,
+        "noise_sd_of_replicate_average": 0.0011848341232227487,
+        "noise_free_width": 0.032481139226568104,
+        "asymptotic": {
+          "center_error_sd": 0.009891427772443328,
+          "center_error_mean": 0.0001728077772128191,
+          "calibrated_width": 0.03253990169446386,
+          "width_sd": 0.00686477771945142,
+          "width_quantiles": [
+            0.04105942727665633,
+            0.05033983800077735,
+            0.05888772081996485
+          ],
+          "mean_width_over_noise_free": 1.5415022973980768,
+          "missed_low": 9,
+          "missed_high": 5,
+          "plugin_width": 0.050856872292602454
+        },
+        "deconvolution": {
+          "center_error_sd": 0.009894835361146881,
+          "center_error_mean": 0.00045667168430375707,
+          "calibrated_width": 0.03255111166374026,
+          "width_sd": 0.004274004033181703,
+          "width_quantiles": [
+            0.029468136494440217,
+            0.034628985878172064,
+            0.04052421813236638
+          ],
+          "mean_width_over_noise_free": 1.0734464477404198,
+          "missed_low": 47,
+          "missed_high": 38
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84004864,
+        "peak_rss_bytes": 214552576,
+        "traced_peak_per_trial_bytes": 3135876
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1899,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.200006373744866,
+      "noise_sd": 0.011848341232227487,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03248113922656811,
+      "summary": {
+        "trials": 1000,
+        "n": 1899,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.979,
+          "mean_width": 0.044148783690886324,
+          "coverage_95_percent_interval": [
+            0.96807766481959,
+            0.9869548077096123
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.891,
+          "mean_width": 0.03229900422314593,
+          "coverage_95_percent_interval": [
+            0.8700216346570648,
+            0.9096418523230805
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 979,
+        "deconvolution": 891
+      },
+      "nonprivate_wald": {
+        "covered": 904,
+        "coverage": 0.904,
+        "coverage_95_percent_interval": [
+          0.8840333566371232,
+          0.9215479637525931
+        ],
+        "mean_width": 0.032479759121735494
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.002216541994130239,
+          "p10": 0.002151375316316262,
+          "p90": 0.002579387795412913
+        },
+        "fit_seconds": {
+          "median": 0.005940999981248751,
+          "p10": 0.005658653564751148,
+          "p90": 0.00658243297948502
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017099996330216527,
+          "p10": 0.00014557885588146747,
+          "p90": 0.00023683300241827965
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8187507521361113e-05,
+          "p10": 1.5542027540504932e-05,
+          "p90": 2.495808876119554e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.200006373744866,
+        "noise_sd_of_replicate_average": 0.0005924170616113743,
+        "noise_free_width": 0.032481139226568104,
+        "asymptotic": {
+          "center_error_sd": 0.00976999660692514,
+          "center_error_mean": 0.00016597139213719254,
+          "calibrated_width": 0.03214042870840879,
+          "width_sd": 0.0033627061870826233,
+          "width_quantiles": [
+            0.03987727400636606,
+            0.04427080851088758,
+            0.04834532686077171
+          ],
+          "mean_width_over_noise_free": 1.3592129076179267,
+          "missed_low": 12,
+          "missed_high": 9,
+          "plugin_width": 0.04445687682224843
+        },
+        "deconvolution": {
+          "center_error_sd": 0.009793731573949386,
+          "center_error_mean": 0.0003777538434515871,
+          "calibrated_width": 0.0322185098015996,
+          "width_sd": 0.0024333740688548835,
+          "width_quantiles": [
+            0.02926912082129643,
+            0.032252753275918006,
+            0.035264251258427776
+          ],
+          "mean_width_over_noise_free": 0.9943925918930456,
+          "missed_low": 61,
+          "missed_high": 48
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83607552,
+        "peak_rss_bytes": 293552128,
+        "traced_peak_per_trial_bytes": 12258276
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.300040184093388,
+      "noise_sd": 0.013906056860321382,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03518880161268912,
+      "summary": {
+        "trials": 1000,
+        "n": 1618,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.98,
+          "mean_width": 0.0554346518056373,
+          "coverage_95_percent_interval": [
+            0.9692799673173909,
+            0.9877417320275931
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.91,
+          "mean_width": 0.039131713789179644,
+          "coverage_95_percent_interval": [
+            0.8905334268616607,
+            0.9270095335433773
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 980,
+        "deconvolution": 910
+      },
+      "nonprivate_wald": {
+        "covered": 891,
+        "coverage": 0.891,
+        "coverage_95_percent_interval": [
+          0.8700216346570648,
+          0.9096418523230805
+        ],
+        "mean_width": 0.0351897905806069
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0005693749990314245,
+          "p10": 0.0005441619141492993,
+          "p90": 0.0006868955912068486
+        },
+        "fit_seconds": {
+          "median": 0.0055037084966897964,
+          "p10": 0.005334862519521266,
+          "p90": 0.00613600000506267
+        },
+        "asymptotic_seconds": {
+          "median": 0.00015635447925888002,
+          "p10": 0.00014287075609900057,
+          "p90": 0.00022067949175834657
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.6959034837782383e-05,
+          "p10": 1.533299800939858e-05,
+          "p90": 2.3467320716008547e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3000401840933875,
+        "noise_sd_of_replicate_average": 0.0013906056860321383,
+        "noise_free_width": 0.03518880161268911,
+        "asymptotic": {
+          "center_error_sd": 0.011113690733358193,
+          "center_error_mean": -0.00017265684510470885,
+          "calibrated_width": 0.03656078902316238,
+          "width_sd": 0.008034870319890211,
+          "width_quantiles": [
+            0.04489288684313533,
+            0.05586185020482126,
+            0.06527446325521787
+          ],
+          "mean_width_over_noise_free": 1.5753492379702843,
+          "missed_low": 11,
+          "missed_high": 9,
+          "plugin_width": 0.056272049680544424
+        },
+        "deconvolution": {
+          "center_error_sd": 0.011107443385010985,
+          "center_error_mean": 0.00017139730969880173,
+          "calibrated_width": 0.036540237075986914,
+          "width_sd": 0.004761286399242076,
+          "width_quantiles": [
+            0.033139174407929,
+            0.03899382104120874,
+            0.0454737575170758
+          ],
+          "mean_width_over_noise_free": 1.1120501976705202,
+          "missed_low": 41,
+          "missed_high": 49
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85340160,
+        "peak_rss_bytes": 190803968,
+        "traced_peak_per_trial_bytes": 2682476
+      },
+      "target_r": 1.3,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.300040184093388,
+      "noise_sd": 0.013906056860321382,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03518880161268912,
+      "summary": {
+        "trials": 1000,
+        "n": 1618,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.972,
+          "mean_width": 0.04877132174640469,
+          "coverage_95_percent_interval": [
+            0.959785112626505,
+            0.9813153138044763
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.899,
+          "mean_width": 0.03586055309315619,
+          "coverage_95_percent_interval": [
+            0.8786331764880317,
+            0.9169798860882324
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 972,
+        "deconvolution": 899
+      },
+      "nonprivate_wald": {
+        "covered": 891,
+        "coverage": 0.891,
+        "coverage_95_percent_interval": [
+          0.8700216346570648,
+          0.9096418523230805
+        ],
+        "mean_width": 0.0351897905806069
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0018925625190604478,
+          "p10": 0.001839945837855339,
+          "p90": 0.0020396667125169186
+        },
+        "fit_seconds": {
+          "median": 0.005957770481472835,
+          "p10": 0.005661958089331165,
+          "p90": 0.006556304055266082
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001693330123089254,
+          "p10": 0.00014616280677728354,
+          "p90": 0.00022702078567817807
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.795898424461484e-05,
+          "p10": 1.550000160932541e-05,
+          "p90": 2.4296133778989316e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3000401840933875,
+        "noise_sd_of_replicate_average": 0.0006953028430160691,
+        "noise_free_width": 0.03518880161268911,
+        "asymptotic": {
+          "center_error_sd": 0.01097000804478992,
+          "center_error_mean": -0.0002271855843769468,
+          "calibrated_width": 0.03608811504031906,
+          "width_sd": 0.003996446328481483,
+          "width_quantiles": [
+            0.043550821278817334,
+            0.048959576933558374,
+            0.05381300143744376
+          ],
+          "mean_width_over_noise_free": 1.385989846520312,
+          "missed_low": 15,
+          "missed_high": 13,
+          "plugin_width": 0.04875668364706478
+        },
+        "deconvolution": {
+          "center_error_sd": 0.01098063566904163,
+          "center_error_mean": 3.681881407204274e-05,
+          "calibrated_width": 0.03612307681291166,
+          "width_sd": 0.002746458992323879,
+          "width_quantiles": [
+            0.032205970903930646,
+            0.03593831515045509,
+            0.039352510499251224
+          ],
+          "mean_width_over_noise_free": 1.0190899220684129,
+          "missed_low": 50,
+          "missed_high": 51
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83693568,
+        "peak_rss_bytes": 296267776,
+        "traced_peak_per_trial_bytes": 10456076
+      },
+      "target_r": 1.3,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1395,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.400099599390244,
+      "noise_sd": 0.016129032258064516,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03789715706003875,
+      "summary": {
+        "trials": 1000,
+        "n": 1395,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.983,
+          "mean_width": 0.06140214789211123,
+          "coverage_95_percent_interval": [
+            0.9729205031351928,
+            0.9900664874072834
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.919,
+          "mean_width": 0.043787984303173426,
+          "coverage_95_percent_interval": [
+            0.9003283010315123,
+            0.9351564602915088
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 983,
+        "deconvolution": 919
+      },
+      "nonprivate_wald": {
+        "covered": 899,
+        "coverage": 0.899,
+        "coverage_95_percent_interval": [
+          0.8786331764880317,
+          0.9169798860882324
+        ],
+        "mean_width": 0.037894041669862925
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0007662290299776942,
+          "p10": 0.0007323214318603277,
+          "p90": 0.0008652455115225167
+        },
+        "fit_seconds": {
+          "median": 0.0056310204963665456,
+          "p10": 0.005392283911351115,
+          "p90": 0.006100145174423233
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017333347932435572,
+          "p10": 0.0001485789252910763,
+          "p90": 0.0002235452935565263
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8416991224512458e-05,
+          "p10": 1.5792029444128275e-05,
+          "p90": 2.3583107395097614e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.400099599390244,
+        "noise_sd_of_replicate_average": 0.0016129032258064516,
+        "noise_free_width": 0.03789715706003875,
+        "asymptotic": {
+          "center_error_sd": 0.011920540285994529,
+          "center_error_mean": 0.0001140443958342261,
+          "calibrated_width": 0.039215087849278484,
+          "width_sd": 0.009080144994897628,
+          "width_quantiles": [
+            0.049514680133781644,
+            0.06179105131148904,
+            0.07287964868724472
+          ],
+          "mean_width_over_noise_free": 1.6202309791954732,
+          "missed_low": 9,
+          "missed_high": 8,
+          "plugin_width": 0.061941902837311304
+        },
+        "deconvolution": {
+          "center_error_sd": 0.011936019598094998,
+          "center_error_mean": 0.0004973974657422992,
+          "calibrated_width": 0.03926601025458082,
+          "width_sd": 0.005067094215626517,
+          "width_quantiles": [
+            0.037412759614711154,
+            0.043675586571074676,
+            0.05059999147898814
+          ],
+          "mean_width_over_noise_free": 1.1554424579606883,
+          "missed_low": 43,
+          "missed_high": 38
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85209088,
+        "peak_rss_bytes": 176898048,
+        "traced_peak_per_trial_bytes": 2322564
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1395,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.400099599390244,
+      "noise_sd": 0.016129032258064516,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.03789715706003875,
+      "summary": {
+        "trials": 1000,
+        "n": 1395,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.972,
+          "mean_width": 0.05276615509836167,
+          "coverage_95_percent_interval": [
+            0.959785112626505,
+            0.9813153138044763
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.904,
+          "mean_width": 0.039056225880860405,
+          "coverage_95_percent_interval": [
+            0.8840333566371232,
+            0.9215479637525931
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 972,
+        "deconvolution": 904
+      },
+      "nonprivate_wald": {
+        "covered": 899,
+        "coverage": 0.899,
+        "coverage_95_percent_interval": [
+          0.8786331764880317,
+          0.9169798860882324
+        ],
+        "mean_width": 0.037894041669862925
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0016570829902775586,
+          "p10": 0.0016056535067036747,
+          "p90": 0.001779421087121591
+        },
+        "fit_seconds": {
+          "median": 0.006097624980611727,
+          "p10": 0.005734075332293287,
+          "p90": 0.006660308636492119
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018468801863491535,
+          "p10": 0.0001524957944639027,
+          "p90": 0.00023496730718761683
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.945797703228891e-05,
+          "p10": 1.6083900118246674e-05,
+          "p90": 2.4887541076168422e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.400099599390244,
+        "noise_sd_of_replicate_average": 0.0008064516129032258,
+        "noise_free_width": 0.03789715706003875,
+        "asymptotic": {
+          "center_error_sd": 0.011800334248790175,
+          "center_error_mean": 0.00017207924454759572,
+          "calibrated_width": 0.03881964517672439,
+          "width_sd": 0.004650110091996597,
+          "width_quantiles": [
+            0.046871175341299316,
+            0.05279224843561742,
+            0.05841093436397499
+          ],
+          "mean_width_over_noise_free": 1.3923512788773742,
+          "missed_low": 18,
+          "missed_high": 10,
+          "plugin_width": 0.05319157266332226
+        },
+        "deconvolution": {
+          "center_error_sd": 0.011794709515071024,
+          "center_error_mean": 0.0004639225820853742,
+          "calibrated_width": 0.03880114144940723,
+          "width_sd": 0.0030081391232847704,
+          "width_quantiles": [
+            0.035212597111646836,
+            0.03896933413834963,
+            0.04269247119896782
+          ],
+          "mean_width_over_noise_free": 1.0305845849857653,
+          "missed_low": 53,
+          "missed_high": 43
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83996672,
+        "peak_rss_bytes": 251322368,
+        "traced_peak_per_trial_bytes": 9025764
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1068,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.6001489423468005,
+      "noise_sd": 0.021067415730337078,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.043311987100047265,
+      "summary": {
+        "trials": 1000,
+        "n": 1068,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.984,
+          "mean_width": 0.07325902186183939,
+          "coverage_95_percent_interval": [
+            0.9741467509186107,
+            0.990827680730778
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.949,
+          "mean_width": 0.053762223201014564,
+          "coverage_95_percent_interval": [
+            0.9334865384049413,
+            0.9617947632253139
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 984,
+        "deconvolution": 949
+      },
+      "nonprivate_wald": {
+        "covered": 893,
+        "coverage": 0.893,
+        "coverage_95_percent_interval": [
+          0.8721713558829313,
+          0.9114795633574845
+        ],
+        "mean_width": 0.04333040406885405
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.00039339601062238216,
+          "p10": 0.0003676461987197399,
+          "p90": 0.0004975125018972903
+        },
+        "fit_seconds": {
+          "median": 0.005856583506101742,
+          "p10": 0.005503191944444552,
+          "p90": 0.0063091166142839935
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018572903354652226,
+          "p10": 0.00015332470647990703,
+          "p90": 0.00024196220911107958
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.983399852178991e-05,
+          "p10": 1.633301144465804e-05,
+          "p90": 2.579198917374015e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.6001489423468005,
+        "noise_sd_of_replicate_average": 0.002106741573033708,
+        "noise_free_width": 0.04331198710004726,
+        "asymptotic": {
+          "center_error_sd": 0.013543879372259125,
+          "center_error_mean": 0.00022543670046449094,
+          "calibrated_width": 0.0445553982169073,
+          "width_sd": 0.012044957973952419,
+          "width_quantiles": [
+            0.058319470485342854,
+            0.07319570182895752,
+            0.08906791255583071
+          ],
+          "mean_width_over_noise_free": 1.6914260177584752,
+          "missed_low": 9,
+          "missed_high": 7,
+          "plugin_width": 0.07407841294080457
+        },
+        "deconvolution": {
+          "center_error_sd": 0.013538738003795832,
+          "center_error_mean": 0.0006936385814370942,
+          "calibrated_width": 0.044538484619778614,
+          "width_sd": 0.00620010156393815,
+          "width_quantiles": [
+            0.046356327724400896,
+            0.0534680063990208,
+            0.06173936413853693
+          ],
+          "mean_width_over_noise_free": 1.2412781495531038,
+          "missed_low": 28,
+          "missed_high": 23
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84967424,
+        "peak_rss_bytes": 150097920,
+        "traced_peak_per_trial_bytes": 1794844
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 1068,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.6001489423468005,
+      "noise_sd": 0.021067415730337078,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.043311987100047265,
+      "summary": {
+        "trials": 1000,
+        "n": 1068,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.978,
+          "mean_width": 0.06241563192457446,
+          "coverage_95_percent_interval": [
+            0.9668803354850122,
+            0.9861625858281805
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.916,
+          "mean_width": 0.047237106135323725,
+          "coverage_95_percent_interval": [
+            0.897057001008265,
+            0.9324472580294167
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 978,
+        "deconvolution": 916
+      },
+      "nonprivate_wald": {
+        "covered": 893,
+        "coverage": 0.893,
+        "coverage_95_percent_interval": [
+          0.8721713558829313,
+          0.9114795633574845
+        ],
+        "mean_width": 0.04333040406885405
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0012839164992328733,
+          "p10": 0.0012432326620910317,
+          "p90": 0.0013719999988097697
+        },
+        "fit_seconds": {
+          "median": 0.006320875487290323,
+          "p10": 0.005981304764281959,
+          "p90": 0.006878783879801631
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018091697711497545,
+          "p10": 0.0001539539371151477,
+          "p90": 0.0002285208902321756
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9041995983570814e-05,
+          "p10": 1.633400097489357e-05,
+          "p90": 2.4124985793605445e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.6001489423468005,
+        "noise_sd_of_replicate_average": 0.001053370786516854,
+        "noise_free_width": 0.04331198710004726,
+        "asymptotic": {
+          "center_error_sd": 0.0134112742714005,
+          "center_error_mean": 0.00023812345500471332,
+          "calibrated_width": 0.04411916625470815,
+          "width_sd": 0.006206321459268986,
+          "width_quantiles": [
+            0.05427937417957599,
+            0.06264755990951748,
+            0.0699622229270299
+          ],
+          "mean_width_over_noise_free": 1.4410706158643631,
+          "missed_low": 11,
+          "missed_high": 11,
+          "plugin_width": 0.06248911655792008
+        },
+        "deconvolution": {
+          "center_error_sd": 0.013405644964369133,
+          "center_error_mean": 0.0005546804834570502,
+          "calibrated_width": 0.04410064748253261,
+          "width_sd": 0.0036341385282284994,
+          "width_quantiles": [
+            0.04274187724174511,
+            0.04706001908841145,
+            0.051843589125386995
+          ],
+          "mean_width_over_noise_free": 1.0906243120688448,
+          "missed_low": 43,
+          "missed_high": 41
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85143552,
+        "peak_rss_bytes": 220844032,
+        "traced_peak_per_trial_bytes": 6928444
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 684,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.9994842350524584,
+      "noise_sd": 0.032894736842105254,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.05412098405560222,
+      "summary": {
+        "trials": 1000,
+        "n": 684,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.987,
+          "mean_width": 0.10038454951406232,
+          "coverage_95_percent_interval": [
+            0.9778721963632198,
+            0.993060382497153
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.974,
+          "mean_width": 0.07788508220665598,
+          "coverage_95_percent_interval": [
+            0.9621348775210785,
+            0.9829472136543785
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 987,
+        "deconvolution": 974
+      },
+      "nonprivate_wald": {
+        "covered": 900,
+        "coverage": 0.9,
+        "coverage_95_percent_interval": [
+          0.8797120634813064,
+          0.91789466564442
+        ],
+        "mean_width": 0.05415211148294752
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 1
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.00026854200405068696,
+          "p10": 0.0002512499922886491,
+          "p90": 0.0003483625303488225
+        },
+        "fit_seconds": {
+          "median": 0.005624187004286796,
+          "p10": 0.005374662776011974,
+          "p90": 0.00616536281304434
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017072950140573084,
+          "p10": 0.00014699581661261618,
+          "p90": 0.0002319165912922472
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8291990272700787e-05,
+          "p10": 1.57918781042099e-05,
+          "p90": 2.4500011932104826e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.999484235052458,
+        "noise_sd_of_replicate_average": 0.0032894736842105253,
+        "noise_free_width": 0.05412098405560223,
+        "asymptotic": {
+          "center_error_sd": 0.01705266621901819,
+          "center_error_mean": 0.00018038592524968533,
+          "calibrated_width": 0.056098279759089834,
+          "width_sd": 0.019536996654796107,
+          "width_quantiles": [
+            0.07563001181911655,
+            0.10075968141690914,
+            0.12514334233068003
+          ],
+          "mean_width_over_noise_free": 1.8548175216276617,
+          "missed_low": 7,
+          "missed_high": 6,
+          "plugin_width": 0.10172817134163055
+        },
+        "deconvolution": {
+          "center_error_sd": 0.017061372288990406,
+          "center_error_mean": 0.0008517479108143571,
+          "calibrated_width": 0.056126920180630424,
+          "width_sd": 0.008923463698015605,
+          "width_quantiles": [
+            0.06663961342234792,
+            0.07760108840364482,
+            0.08974459723457535
+          ],
+          "mean_width_over_noise_free": 1.439092129711449,
+          "missed_low": 15,
+          "missed_high": 11
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85585920,
+        "peak_rss_bytes": 151609344,
+        "traced_peak_per_trial_bytes": 1613352
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "clipped_normal",
+      "n": 684,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.9994842350524584,
+      "noise_sd": 0.032894736842105254,
+      "population": {
+        "mean": 0.5,
+        "sd": 0.4302654589282298,
+        "discrete": false
+      },
+      "oracle_width": 0.05412098405560222,
+      "summary": {
+        "trials": 1000,
+        "n": 684,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.981,
+          "mean_width": 0.08240166674665403,
+          "coverage_95_percent_interval": [
+            0.9704875983748871,
+            0.988522963006899
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.95,
+          "mean_width": 0.06581037974521171,
+          "coverage_95_percent_interval": [
+            0.9346095120845064,
+            0.9626646023953394
+          ]
+        },
+        "distribution": "clipped_normal",
+        "true_mean": 0.5
+      },
+      "covered_counts": {
+        "asymptotic": 981,
+        "deconvolution": 950
+      },
+      "nonprivate_wald": {
+        "covered": 900,
+        "coverage": 0.9,
+        "coverage_95_percent_interval": [
+          0.8797120634813064,
+          0.91789466564442
+        ],
+        "mean_width": 0.05415211148294752
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.000849686999572441,
+          "p10": 0.0008200368960388005,
+          "p90": 0.0009255039331037551
+        },
+        "fit_seconds": {
+          "median": 0.006292145466431975,
+          "p10": 0.006011599698103965,
+          "p90": 0.006838695803890005
+        },
+        "asymptotic_seconds": {
+          "median": 0.000185000040801242,
+          "p10": 0.00015703780227340757,
+          "p90": 0.00023338330211117864
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9417027942836285e-05,
+          "p10": 1.6624981071799994e-05,
+          "p90": 2.4671107530593873e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.999484235052458,
+        "noise_sd_of_replicate_average": 0.0016447368421052626,
+        "noise_free_width": 0.05412098405560223,
+        "asymptotic": {
+          "center_error_sd": 0.016717355012269237,
+          "center_error_mean": 2.869054105546881e-05,
+          "calibrated_width": 0.054995204049932855,
+          "width_sd": 0.010169195557428994,
+          "width_quantiles": [
+            0.06884669022562225,
+            0.08271572855216336,
+            0.09485575983371614
+          ],
+          "mean_width_over_noise_free": 1.5225456111809996,
+          "missed_low": 11,
+          "missed_high": 8,
+          "plugin_width": 0.08294357473759026
+        },
+        "deconvolution": {
+          "center_error_sd": 0.016736427466377577,
+          "center_error_mean": 0.0004417731018154595,
+          "calibrated_width": 0.05505794684056279,
+          "width_sd": 0.004973880383565868,
+          "width_quantiles": [
+            0.05944743388952227,
+            0.0654873558506178,
+            0.07216493240004906
+          ],
+          "mean_width_over_noise_free": 1.215986384829961,
+          "missed_low": 30,
+          "missed_high": 20
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85463040,
+        "peak_rss_bytes": 182403072,
+        "traced_peak_per_trial_bytes": 4465260
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 3296,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999876743589327,
+      "noise_sd": 0.00682645631067961,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.02807173605729629,
+      "summary": {
+        "trials": 1000,
+        "n": 3296,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.982,
+          "mean_width": 0.04057437147020104,
+          "coverage_95_percent_interval": [
+            0.9717009587509808,
+            0.9892980520705859
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.884,
+          "mean_width": 0.027858048327464704,
+          "coverage_95_percent_interval": [
+            0.8625132494503869,
+            0.9031940447302429
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 982,
+        "deconvolution": 884
+      },
+      "nonprivate_wald": {
+        "covered": 905,
+        "coverage": 0.905,
+        "coverage_95_percent_interval": [
+          0.885115155595802,
+          0.922459792918345
+        ],
+        "mean_width": 0.028069556542269298
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.00011172951781190932,
+          "p10": 0.00010095888283103704,
+          "p90": 0.00013138328213244677
+        },
+        "fit_seconds": {
+          "median": 0.00576668800204061,
+          "p10": 0.005456942023010924,
+          "p90": 0.0063128625333774835
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017781250062398612,
+          "p10": 0.00015274169854819774,
+          "p90": 0.00023198299459181726
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9291008356958628e-05,
+          "p10": 1.6375037375837564e-05,
+          "p90": 2.5045289658010005e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999876743589326,
+        "noise_sd_of_replicate_average": 0.0006826456310679611,
+        "noise_free_width": 0.028071736057296286,
+        "asymptotic": {
+          "center_error_sd": 0.00858306939942046,
+          "center_error_mean": -0.00018452104972044658,
+          "calibrated_width": 0.02823578566402588,
+          "width_sd": 0.004247708509941608,
+          "width_quantiles": [
+            0.035058716310087334,
+            0.04062654243827074,
+            0.046054830271513615
+          ],
+          "mean_width_over_noise_free": 1.4453816246842035,
+          "missed_low": 6,
+          "missed_high": 12,
+          "plugin_width": 0.04080803164645326
+        },
+        "deconvolution": {
+          "center_error_sd": 0.008603304977084857,
+          "center_error_mean": 1.803308471427856e-05,
+          "calibrated_width": 0.02830235479065536,
+          "width_sd": 0.003275710412989994,
+          "width_quantiles": [
+            0.023645250658804694,
+            0.027848530744612743,
+            0.031968075019579226
+          ],
+          "mean_width_over_noise_free": 0.9923877978406669,
+          "missed_low": 59,
+          "missed_high": 57
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84856832,
+        "peak_rss_bytes": 148811776,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 3296,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999876743589327,
+      "noise_sd": 0.00682645631067961,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.02807173605729629,
+      "summary": {
+        "trials": 1000,
+        "n": 3296,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.967,
+          "mean_width": 0.036847598611771795,
+          "coverage_95_percent_interval": [
+            0.9539660181827113,
+            0.9771776166505405
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.897,
+          "mean_width": 0.0273924860333113,
+          "coverage_95_percent_interval": [
+            0.8764770735985743,
+            0.915148634650077
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 967,
+        "deconvolution": 897
+      },
+      "nonprivate_wald": {
+        "covered": 905,
+        "coverage": 0.905,
+        "coverage_95_percent_interval": [
+          0.885115155595802,
+          0.922459792918345
+        ],
+        "mean_width": 0.028069556542269298
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.00012618702021427453,
+          "p10": 0.00011291693663224578,
+          "p90": 0.0001492080045863986
+        },
+        "fit_seconds": {
+          "median": 0.006036812497768551,
+          "p10": 0.005718675570096821,
+          "p90": 0.0064940378244500606
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017906251014210284,
+          "p10": 0.00014945485163480042,
+          "p90": 0.0002345461049117148
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.933303428813815e-05,
+          "p10": 1.6000005416572094e-05,
+          "p90": 2.5416066637262703e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999876743589326,
+        "noise_sd_of_replicate_average": 0.00034132281553398054,
+        "noise_free_width": 0.028071736057296286,
+        "asymptotic": {
+          "center_error_sd": 0.008560731889529959,
+          "center_error_mean": -0.00018267648597936347,
+          "calibrated_width": 0.028162301795704964,
+          "width_sd": 0.002022647291566805,
+          "width_quantiles": [
+            0.03431422482457178,
+            0.03682743529580579,
+            0.03944034232289734
+          ],
+          "mean_width_over_noise_free": 1.3126227226048075,
+          "missed_low": 15,
+          "missed_high": 18,
+          "plugin_width": 0.03686541303638765
+        },
+        "deconvolution": {
+          "center_error_sd": 0.008573384337778201,
+          "center_error_mean": -2.4493338783044272e-05,
+          "calibrated_width": 0.028203924646486838,
+          "width_sd": 0.0016878831171140735,
+          "width_quantiles": [
+            0.025267062376893912,
+            0.027356391064919716,
+            0.02960128330592886
+          ],
+          "mean_width_over_noise_free": 0.975803063173628,
+          "missed_low": 48,
+          "missed_high": 55
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85938176,
+        "peak_rss_bytes": 148340736,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 2109,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.0000889007424967,
+      "noise_sd": 0.010668563300142247,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.035093330254084405,
+      "summary": {
+        "trials": 1000,
+        "n": 2109,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.984,
+          "mean_width": 0.0525514285393265,
+          "coverage_95_percent_interval": [
+            0.9741467509186107,
+            0.990827680730778
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.9,
+          "mean_width": 0.03594605654761248,
+          "coverage_95_percent_interval": [
+            0.8797120634813064,
+            0.91789466564442
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 984,
+        "deconvolution": 900
+      },
+      "nonprivate_wald": {
+        "covered": 904,
+        "coverage": 0.904,
+        "coverage_95_percent_interval": [
+          0.8840333566371232,
+          0.9215479637525931
+        ],
+        "mean_width": 0.03509975911704349
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 8.781248470768332e-05,
+          "p10": 8.028779411688447e-05,
+          "p90": 0.00010364589979872108
+        },
+        "fit_seconds": {
+          "median": 0.005618395487545058,
+          "p10": 0.005405104177771136,
+          "p90": 0.006020025000907481
+        },
+        "asymptotic_seconds": {
+          "median": 0.00016710400814190507,
+          "p10": 0.00014853690518066288,
+          "p90": 0.00021288326242938638
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.7874990589916706e-05,
+          "p10": 1.6036885790526866e-05,
+          "p90": 2.362498198635876e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.0000889007424967,
+        "noise_sd_of_replicate_average": 0.0010668563300142246,
+        "noise_free_width": 0.03509333025408441,
+        "asymptotic": {
+          "center_error_sd": 0.01069502088154908,
+          "center_error_mean": 0.00044635241432444006,
+          "calibrated_width": 0.03518348777467547,
+          "width_sd": 0.0061525550508872,
+          "width_quantiles": [
+            0.04469406532715812,
+            0.05243089481596308,
+            0.06026778764280087
+          ],
+          "mean_width_over_noise_free": 1.4974762485874418,
+          "missed_low": 5,
+          "missed_high": 11,
+          "plugin_width": 0.052821661816633725
+        },
+        "deconvolution": {
+          "center_error_sd": 0.010707353454579202,
+          "center_error_mean": 0.0007811250272925092,
+          "calibrated_width": 0.03522405832963195,
+          "width_sd": 0.0042377102421994155,
+          "width_quantiles": [
+            0.030454288262619904,
+            0.0358761628501236,
+            0.04144110909520528
+          ],
+          "mean_width_over_noise_free": 1.0242988136877895,
+          "missed_low": 55,
+          "missed_high": 45
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84574208,
+        "peak_rss_bytes": 154349568,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 2109,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.0000889007424967,
+      "noise_sd": 0.010668563300142247,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.035093330254084405,
+      "summary": {
+        "trials": 1000,
+        "n": 2109,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.975,
+          "mean_width": 0.04681618180933909,
+          "coverage_95_percent_interval": [
+            0.9633151769480407,
+            0.9837574643032866
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.889,
+          "mean_width": 0.03426045167971461,
+          "coverage_95_percent_interval": [
+            0.8678739382409134,
+            0.907802092795809
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 975,
+        "deconvolution": 889
+      },
+      "nonprivate_wald": {
+        "covered": 904,
+        "coverage": 0.904,
+        "coverage_95_percent_interval": [
+          0.8840333566371232,
+          0.9215479637525931
+        ],
+        "mean_width": 0.03509975911704349
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.00010666699381545186,
+          "p10": 9.56250005401671e-05,
+          "p90": 0.00012504099868237972
+        },
+        "fit_seconds": {
+          "median": 0.006178020528750494,
+          "p10": 0.005905550002353266,
+          "p90": 0.006538974697468803
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001806874934118241,
+          "p10": 0.00015378284151665867,
+          "p90": 0.0002308705123141408
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.950003206729889e-05,
+          "p10": 1.666186726652086e-05,
+          "p90": 2.470809267833829e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.0000889007424967,
+        "noise_sd_of_replicate_average": 0.0005334281650071123,
+        "noise_free_width": 0.03509333025408441,
+        "asymptotic": {
+          "center_error_sd": 0.010641356115940066,
+          "center_error_mean": 0.0004478710506542627,
+          "calibrated_width": 0.035006946405972496,
+          "width_sd": 0.0030053280280484566,
+          "width_quantiles": [
+            0.04310981447113573,
+            0.046836433528332,
+            0.05055384150709238
+          ],
+          "mean_width_over_noise_free": 1.3340478509841707,
+          "missed_low": 12,
+          "missed_high": 13,
+          "plugin_width": 0.04697251195108724
+        },
+        "deconvolution": {
+          "center_error_sd": 0.010640121109563748,
+          "center_error_mean": 0.0007000173760801054,
+          "calibrated_width": 0.03500288359653771,
+          "width_sd": 0.0023747583296112053,
+          "width_quantiles": [
+            0.031351402384278346,
+            0.03415148640612381,
+            0.037302001901283834
+          ],
+          "mean_width_over_noise_free": 0.9762667558667257,
+          "missed_low": 60,
+          "missed_high": 51
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85344256,
+        "peak_rss_bytes": 147177472,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1465,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.199936005119545,
+      "noise_sd": 0.015358361774744027,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.04210600725611826,
+      "summary": {
+        "trials": 1000,
+        "n": 1465,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.983,
+          "mean_width": 0.06515946322550661,
+          "coverage_95_percent_interval": [
+            0.9729205031351928,
+            0.9900664874072834
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.92,
+          "mean_width": 0.04541727208628543,
+          "coverage_95_percent_interval": [
+            0.9014202209520978,
+            0.9360580171533267
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 983,
+        "deconvolution": 920
+      },
+      "nonprivate_wald": {
+        "covered": 899,
+        "coverage": 0.899,
+        "coverage_95_percent_interval": [
+          0.8786331764880317,
+          0.9169798860882324
+        ],
+        "mean_width": 0.042097383136760744
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 8.125003660097718e-05,
+          "p10": 7.112498860806227e-05,
+          "p90": 9.9649972980842e-05
+        },
+        "fit_seconds": {
+          "median": 0.00574227049946785,
+          "p10": 0.00545395832741633,
+          "p90": 0.0061549336067400874
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018012497457675636,
+          "p10": 0.00015229196287691593,
+          "p90": 0.00023529971367679538
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9208993762731552e-05,
+          "p10": 1.6417005099356174e-05,
+          "p90": 2.5171058950945735e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.199936005119545,
+        "noise_sd_of_replicate_average": 0.0015358361774744026,
+        "noise_free_width": 0.042106007256118266,
+        "asymptotic": {
+          "center_error_sd": 0.013010219939988505,
+          "center_error_mean": -0.00047909052698493876,
+          "calibrated_width": 0.04279981491145292,
+          "width_sd": 0.008718809668791743,
+          "width_quantiles": [
+            0.053991696823327606,
+            0.06545878762294521,
+            0.0759169529624045
+          ],
+          "mean_width_over_noise_free": 1.5475099034957425,
+          "missed_low": 9,
+          "missed_high": 8,
+          "plugin_width": 0.06592590957585057
+        },
+        "deconvolution": {
+          "center_error_sd": 0.013010755662173266,
+          "center_error_mean": -8.015474803826428e-05,
+          "calibrated_width": 0.0428015772806102,
+          "width_sd": 0.005314350787316543,
+          "width_quantiles": [
+            0.03882478791704779,
+            0.045117341464377764,
+            0.05242859057601371
+          ],
+          "mean_width_over_noise_free": 1.078641149943896,
+          "missed_low": 38,
+          "missed_high": 42
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83927040,
+        "peak_rss_bytes": 139132928,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "rule_correct": false
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1465,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.199936005119545,
+      "noise_sd": 0.015358361774744027,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.04210600725611826,
+      "summary": {
+        "trials": 1000,
+        "n": 1465,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.972,
+          "mean_width": 0.057464957489196625,
+          "coverage_95_percent_interval": [
+            0.959785112626505,
+            0.9813153138044763
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.898,
+          "mean_width": 0.04204195553791395,
+          "coverage_95_percent_interval": [
+            0.8775548489339682,
+            0.9160645399595132
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 972,
+        "deconvolution": 898
+      },
+      "nonprivate_wald": {
+        "covered": 899,
+        "coverage": 0.899,
+        "coverage_95_percent_interval": [
+          0.8786331764880317,
+          0.9169798860882324
+        ],
+        "mean_width": 0.042097383136760744
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 9.622902143746614e-05,
+          "p10": 8.608301868662238e-05,
+          "p90": 0.00011405032128095627
+        },
+        "fit_seconds": {
+          "median": 0.006066957983421162,
+          "p10": 0.005815741588594392,
+          "p90": 0.006488849717425182
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001793749979697168,
+          "p10": 0.00015299160149879755,
+          "p90": 0.00022513750009238722
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9333005184307694e-05,
+          "p10": 1.6541877994313835e-05,
+          "p90": 2.4416955420747398e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.199936005119545,
+        "noise_sd_of_replicate_average": 0.0007679180887372013,
+        "noise_free_width": 0.042106007256118266,
+        "asymptotic": {
+          "center_error_sd": 0.012862629301321432,
+          "center_error_mean": -0.0004733000532167556,
+          "calibrated_width": 0.042314284916821675,
+          "width_sd": 0.004398240848499688,
+          "width_quantiles": [
+            0.051833035148918204,
+            0.05740188119279388,
+            0.063314319814234
+          ],
+          "mean_width_over_noise_free": 1.3647686217231296,
+          "missed_low": 11,
+          "missed_high": 17,
+          "plugin_width": 0.05762993358536715
+        },
+        "deconvolution": {
+          "center_error_sd": 0.012873296136163127,
+          "center_error_mean": -0.00017493881494222207,
+          "calibrated_width": 0.04234937568077658,
+          "width_sd": 0.0031815027907654836,
+          "width_quantiles": [
+            0.03794690173925342,
+            0.04203446529535307,
+            0.046314698432167664
+          ],
+          "mean_width_over_noise_free": 0.9984787985758253,
+          "missed_low": 48,
+          "missed_high": 54
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84697088,
+        "peak_rss_bytes": 152784896,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1248,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.3000785849028806,
+      "noise_sd": 0.018028846153846152,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.045620031481588066,
+      "summary": {
+        "trials": 1000,
+        "n": 1248,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.988,
+          "mean_width": 0.0717961940083509,
+          "coverage_95_percent_interval": [
+            0.9791323204089633,
+            0.9937844744404047
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.926,
+          "mean_width": 0.05054149722275026,
+          "coverage_95_percent_interval": [
+            0.9079882639857509,
+            0.9414505557397952
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 988,
+        "deconvolution": 926
+      },
+      "nonprivate_wald": {
+        "covered": 909,
+        "coverage": 0.909,
+        "coverage_95_percent_interval": [
+          0.8894485058981306,
+          0.9261008700575203
+        ],
+        "mean_width": 0.04562654955211714
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 7.637497037649155e-05,
+          "p10": 6.712081376463175e-05,
+          "p90": 9.225000394508243e-05
+        },
+        "fit_seconds": {
+          "median": 0.005714603990782052,
+          "p10": 0.005507808399852365,
+          "p90": 0.006117171054938808
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001750210067257285,
+          "p10": 0.00015029190108180047,
+          "p90": 0.00022304198355413974
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8833030480891466e-05,
+          "p10": 1.629104372113943e-05,
+          "p90": 2.400000812485814e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3000785849028806,
+        "noise_sd_of_replicate_average": 0.0018028846153846153,
+        "noise_free_width": 0.04562003148158807,
+        "asymptotic": {
+          "center_error_sd": 0.013563163459661942,
+          "center_error_mean": 0.000253969372749488,
+          "calibrated_width": 0.04461883721912124,
+          "width_sd": 0.010234193491438417,
+          "width_quantiles": [
+            0.05809799168053061,
+            0.07169864228985334,
+            0.08493322274995938
+          ],
+          "mean_width_over_noise_free": 1.573786594981359,
+          "missed_low": 4,
+          "missed_high": 8,
+          "plugin_width": 0.07295371680968987
+        },
+        "deconvolution": {
+          "center_error_sd": 0.013546510066683039,
+          "center_error_mean": 0.0007099673822105829,
+          "calibrated_width": 0.04456405243143645,
+          "width_sd": 0.006051259285874198,
+          "width_quantiles": [
+            0.043129008294453,
+            0.05004527143884885,
+            0.058439094518284954
+          ],
+          "mean_width_over_noise_free": 1.10787949024429,
+          "missed_low": 42,
+          "missed_high": 32
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84348928,
+        "peak_rss_bytes": 148738048,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 1.3,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1248,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.3000785849028806,
+      "noise_sd": 0.018028846153846152,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.045620031481588066,
+      "summary": {
+        "trials": 1000,
+        "n": 1248,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.987,
+          "mean_width": 0.06293336604706828,
+          "coverage_95_percent_interval": [
+            0.9778721963632198,
+            0.993060382497153
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.908,
+          "mean_width": 0.04623706639624616,
+          "coverage_95_percent_interval": [
+            0.8883642274815264,
+            0.9251915548222696
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 987,
+        "deconvolution": 908
+      },
+      "nonprivate_wald": {
+        "covered": 909,
+        "coverage": 0.909,
+        "coverage_95_percent_interval": [
+          0.8894485058981306,
+          0.9261008700575203
+        ],
+        "mean_width": 0.04562654955211714
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 9.258300997316837e-05,
+          "p10": 8.224578923545777e-05,
+          "p90": 0.00010825420613400639
+        },
+        "fit_seconds": {
+          "median": 0.00603081300505437,
+          "p10": 0.005760604800889269,
+          "p90": 0.006472283060429618
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018166701192967594,
+          "p10": 0.00015364610007964074,
+          "p90": 0.00022671613842248917
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9291997887194157e-05,
+          "p10": 1.632891362532973e-05,
+          "p90": 2.4258258054032922e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3000785849028806,
+        "noise_sd_of_replicate_average": 0.0009014423076923076,
+        "noise_free_width": 0.04562003148158807,
+        "asymptotic": {
+          "center_error_sd": 0.013397357869301843,
+          "center_error_mean": 0.0002922224189591644,
+          "calibrated_width": 0.044073385365775965,
+          "width_sd": 0.005014491930948742,
+          "width_quantiles": [
+            0.05646359257993653,
+            0.06285677262561246,
+            0.06916098668214836
+          ],
+          "mean_width_over_noise_free": 1.3795116750953527,
+          "missed_low": 5,
+          "missed_high": 8,
+          "plugin_width": 0.06321022856437943
+        },
+        "deconvolution": {
+          "center_error_sd": 0.013398621079977613,
+          "center_error_mean": 0.0006396434306937832,
+          "calibrated_width": 0.04407754095909926,
+          "width_sd": 0.0034933240047449877,
+          "width_quantiles": [
+            0.04182778615296677,
+            0.046023790717537455,
+            0.05067863408725377
+          ],
+          "mean_width_over_noise_free": 1.013525525840707,
+          "missed_low": 54,
+          "missed_high": 38
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85438464,
+        "peak_rss_bytes": 142266368,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 1.3,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1076,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.4001377388429832,
+      "noise_sd": 0.02091078066914498,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.0491311282766403,
+      "summary": {
+        "trials": 1000,
+        "n": 1076,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.984,
+          "mean_width": 0.07858196567117941,
+          "coverage_95_percent_interval": [
+            0.9741467509186107,
+            0.990827680730778
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.923,
+          "mean_width": 0.056199244384518524,
+          "coverage_95_percent_interval": [
+            0.9047006190217469,
+            0.9387579722164537
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 984,
+        "deconvolution": 923
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.049144792673639574
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 7.42914853617549e-05,
+          "p10": 6.49588881060481e-05,
+          "p90": 9.113746928051114e-05
+        },
+        "fit_seconds": {
+          "median": 0.005722292000427842,
+          "p10": 0.005475091020343825,
+          "p90": 0.006149266747524962
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001769585069268942,
+          "p10": 0.00015203687944449485,
+          "p90": 0.00022908356622792781
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.893751323223114e-05,
+          "p10": 1.650000922381878e-05,
+          "p90": 2.4504109751433135e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.4001377388429832,
+        "noise_sd_of_replicate_average": 0.002091078066914498,
+        "noise_free_width": 0.049131128276640304,
+        "asymptotic": {
+          "center_error_sd": 0.015237866990446634,
+          "center_error_mean": 0.0006309474228049571,
+          "calibrated_width": 0.05012812157248052,
+          "width_sd": 0.012043383509074797,
+          "width_quantiles": [
+            0.06311301950192935,
+            0.07869990599265225,
+            0.09379441382958624
+          ],
+          "mean_width_over_noise_free": 1.599433361853847,
+          "missed_low": 8,
+          "missed_high": 8,
+          "plugin_width": 0.08030421093184441
+        },
+        "deconvolution": {
+          "center_error_sd": 0.015266389238276199,
+          "center_error_mean": 0.00110608861155825,
+          "calibrated_width": 0.05022195141806306,
+          "width_sd": 0.0066050988034687145,
+          "width_quantiles": [
+            0.04752591856151662,
+            0.0560855558572356,
+            0.0644720098266952
+          ],
+          "mean_width_over_noise_free": 1.143862279491733,
+          "missed_low": 44,
+          "missed_high": 33
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84426752,
+        "peak_rss_bytes": 148959232,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 1076,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4001377388429832,
+      "noise_sd": 0.02091078066914498,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.0491311282766403,
+      "summary": {
+        "trials": 1000,
+        "n": 1076,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.968,
+          "mean_width": 0.0686640576727888,
+          "coverage_95_percent_interval": [
+            0.9551240971649382,
+            0.9780111503946206
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.902,
+          "mean_width": 0.05085523499338668,
+          "coverage_95_percent_interval": [
+            0.8818715455687115,
+            0.9197224945489997
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 968,
+        "deconvolution": 902
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.049144792673639574
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 8.987501496449113e-05,
+          "p10": 8.02499707788229e-05,
+          "p90": 0.00010650419280864299
+        },
+        "fit_seconds": {
+          "median": 0.006155625014798716,
+          "p10": 0.005860503780422732,
+          "p90": 0.00664643719792366
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001811254769563675,
+          "p10": 0.00015408300678245723,
+          "p90": 0.0002308335795532912
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.893751323223114e-05,
+          "p10": 1.6203883569687604e-05,
+          "p90": 2.404197584837675e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.4001377388429832,
+        "noise_sd_of_replicate_average": 0.001045539033457249,
+        "noise_free_width": 0.049131128276640304,
+        "asymptotic": {
+          "center_error_sd": 0.015129285607464616,
+          "center_error_mean": 0.0007211883450085222,
+          "calibrated_width": 0.04977092060924576,
+          "width_sd": 0.00610087767399896,
+          "width_quantiles": [
+            0.06096877529681697,
+            0.06856031625935932,
+            0.07669293728289789
+          ],
+          "mean_width_over_noise_free": 1.3975672874061706,
+          "missed_low": 14,
+          "missed_high": 18,
+          "plugin_width": 0.06895966209650004
+        },
+        "deconvolution": {
+          "center_error_sd": 0.015128312293666398,
+          "center_error_mean": 0.0010825292520149567,
+          "calibrated_width": 0.04976771869178344,
+          "width_sd": 0.004014803638163215,
+          "width_quantiles": [
+            0.04572503370912818,
+            0.05073667325763312,
+            0.05612194160866249
+          ],
+          "mean_width_over_noise_free": 1.0350919422619105,
+          "missed_low": 53,
+          "missed_high": 45
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84672512,
+        "peak_rss_bytes": 139968512,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 824,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.5999753487178654,
+      "noise_sd": 0.02730582524271844,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.05614347211459258,
+      "summary": {
+        "trials": 1000,
+        "n": 824,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.985,
+          "mean_width": 0.09422001945265343,
+          "coverage_95_percent_interval": [
+            0.9753802999029655,
+            0.9915809502499656
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.942,
+          "mean_width": 0.06941460803687377,
+          "coverage_95_percent_interval": [
+            0.9256635046176485,
+            0.9556671397475647
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 985,
+        "deconvolution": 942
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.056152992989714594
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 6.654151366092265e-05,
+          "p10": 5.845464766025543e-05,
+          "p90": 8.27666895929724e-05
+        },
+        "fit_seconds": {
+          "median": 0.005630979023408145,
+          "p10": 0.005419141892343759,
+          "p90": 0.006085862213512883
+        },
+        "asymptotic_seconds": {
+          "median": 0.00016804199549369514,
+          "p10": 0.00014724581269547342,
+          "p90": 0.00021817532251589
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.808346132747829e-05,
+          "p10": 1.575000351294875e-05,
+          "p90": 2.3296126164495946e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.5999753487178652,
+        "noise_sd_of_replicate_average": 0.0027305825242718443,
+        "noise_free_width": 0.05614347211459257,
+        "asymptotic": {
+          "center_error_sd": 0.017345709165667054,
+          "center_error_mean": 0.00037746064222431337,
+          "calibrated_width": 0.0570623052663857,
+          "width_sd": 0.015412493860416763,
+          "width_quantiles": [
+            0.07406107296416162,
+            0.09467133494817614,
+            0.11319637393868882
+          ],
+          "mean_width_over_noise_free": 1.6782007935017642,
+          "missed_low": 8,
+          "missed_high": 7,
+          "plugin_width": 0.09602081578449619
+        },
+        "deconvolution": {
+          "center_error_sd": 0.017366975431979598,
+          "center_error_mean": 0.0009777118361204314,
+          "calibrated_width": 0.057132265056937505,
+          "width_sd": 0.007898722487427658,
+          "width_quantiles": [
+            0.05988644989035611,
+            0.06891149568043362,
+            0.0798148498933055
+          ],
+          "mean_width_over_noise_free": 1.236378966644491,
+          "missed_low": 34,
+          "missed_high": 24
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84275200,
+        "peak_rss_bytes": 160059392,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 824,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.5999753487178654,
+      "noise_sd": 0.02730582524271844,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.05614347211459258,
+      "summary": {
+        "trials": 1000,
+        "n": 824,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.985,
+          "mean_width": 0.08059309803072273,
+          "coverage_95_percent_interval": [
+            0.9753802999029655,
+            0.9915809502499656
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.922,
+          "mean_width": 0.061029998765265374,
+          "coverage_95_percent_interval": [
+            0.903606366597417,
+            0.937858786867286
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 985,
+        "deconvolution": 922
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.056152992989714594
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 8.516650996170938e-05,
+          "p10": 7.4870913522318e-05,
+          "p90": 0.00010122049134224654
+        },
+        "fit_seconds": {
+          "median": 0.006163520971313119,
+          "p10": 0.0058218708320055155,
+          "p90": 0.006725420814473182
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001801039616111666,
+          "p10": 0.0001516628370154649,
+          "p90": 0.00023125388543121517
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9208004232496023e-05,
+          "p10": 1.633301144465804e-05,
+          "p90": 2.4374981876462698e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.5999753487178652,
+        "noise_sd_of_replicate_average": 0.0013652912621359222,
+        "noise_free_width": 0.05614347211459257,
+        "asymptotic": {
+          "center_error_sd": 0.017119584952871036,
+          "center_error_mean": 0.00041131494707401543,
+          "calibrated_width": 0.05631842280326754,
+          "width_sd": 0.008015437653475243,
+          "width_quantiles": [
+            0.07044820444496469,
+            0.08073785257859445,
+            0.0907537792263858
+          ],
+          "mean_width_over_noise_free": 1.4354847499674912,
+          "missed_low": 7,
+          "missed_high": 8,
+          "plugin_width": 0.08099995404770323
+        },
+        "deconvolution": {
+          "center_error_sd": 0.017126788743061765,
+          "center_error_mean": 0.0008264545020550902,
+          "calibrated_width": 0.05634212116411358,
+          "width_sd": 0.004662051780410219,
+          "width_quantiles": [
+            0.05506454770470788,
+            0.06077877645578253,
+            0.06728095611172104
+          ],
+          "mean_width_over_noise_free": 1.0870364169978493,
+          "missed_low": 48,
+          "missed_high": 30
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84197376,
+        "peak_rss_bytes": 152039424,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 527,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 2.00065217070819,
+      "noise_sd": 0.04269449715370019,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.0702033062241643,
+      "summary": {
+        "trials": 1000,
+        "n": 527,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.99,
+          "mean_width": 0.12935376434690646,
+          "coverage_95_percent_interval": [
+            0.9816867569448875,
+            0.9951944893089419
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.983,
+          "mean_width": 0.10067760739833655,
+          "coverage_95_percent_interval": [
+            0.9729205031351928,
+            0.9900664874072834
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 990,
+        "deconvolution": 983
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.07017965819402514
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 6.677102646790445e-05,
+          "p10": 5.645799683406949e-05,
+          "p90": 8.166598854586482e-05
+        },
+        "fit_seconds": {
+          "median": 0.005730457982281223,
+          "p10": 0.00544358748011291,
+          "p90": 0.006201079505262897
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018104200717061758,
+          "p10": 0.00015115868882276118,
+          "p90": 0.0002305041125509888
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9437517039477825e-05,
+          "p10": 1.6375037375837564e-05,
+          "p90": 2.4795188801363113e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 2.00065217070819,
+        "noise_sd_of_replicate_average": 0.004269449715370019,
+        "noise_free_width": 0.07020330622416432,
+        "asymptotic": {
+          "center_error_sd": 0.021771993745073832,
+          "center_error_mean": -0.0008509267697429786,
+          "calibrated_width": 0.07162348575509891,
+          "width_sd": 0.02596241999421233,
+          "width_quantiles": [
+            0.09622989052472082,
+            0.13064987570416708,
+            0.16150313374848885
+          ],
+          "mean_width_over_noise_free": 1.8425594363586009,
+          "missed_low": 1,
+          "missed_high": 9,
+          "plugin_width": 0.1319940922257663
+        },
+        "deconvolution": {
+          "center_error_sd": 0.02181143069731742,
+          "center_error_mean": 5.128284075982487e-05,
+          "calibrated_width": 0.07175322178296648,
+          "width_sd": 0.011470841663749513,
+          "width_quantiles": [
+            0.08650092810110463,
+            0.10010802657848522,
+            0.11564016912208454
+          ],
+          "mean_width_over_noise_free": 1.4340864100739863,
+          "missed_low": 5,
+          "missed_high": 12
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85020672,
+        "peak_rss_bytes": 148164608,
+        "traced_peak_per_trial_bytes": 1613336
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "bernoulli",
+      "n": 527,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 2.00065217070819,
+      "noise_sd": 0.04269449715370019,
+      "population": {
+        "mean": 0.4,
+        "sd": 0.4898979485566356,
+        "discrete": true
+      },
+      "oracle_width": 0.0702033062241643,
+      "summary": {
+        "trials": 1000,
+        "n": 527,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.986,
+          "mean_width": 0.10696159303084976,
+          "coverage_95_percent_interval": [
+            0.9766218439896855,
+            0.9923254984349795
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.951,
+          "mean_width": 0.08555813006288207,
+          "coverage_95_percent_interval": [
+            0.9357339468598304,
+            0.9635329408280467
+          ]
+        },
+        "distribution": "bernoulli",
+        "true_mean": 0.4
+      },
+      "covered_counts": {
+        "asymptotic": 986,
+        "deconvolution": 951
+      },
+      "nonprivate_wald": {
+        "covered": 898,
+        "coverage": 0.898,
+        "coverage_95_percent_interval": [
+          0.8775548489339682,
+          0.9160645399595132
+        ],
+        "mean_width": 0.07017965819402514
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 8.04584997240454e-05,
+          "p10": 7.099591311998665e-05,
+          "p90": 9.796721278689803e-05
+        },
+        "fit_seconds": {
+          "median": 0.006241541967028752,
+          "p10": 0.005964629835216328,
+          "p90": 0.006761025590822101
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017666700296103954,
+          "p10": 0.00015203781658783554,
+          "p90": 0.0002293118799570948
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.8875027308240533e-05,
+          "p10": 1.6250007320195436e-05,
+          "p90": 2.4499959545210002e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 2.00065217070819,
+        "noise_sd_of_replicate_average": 0.0021347248576850096,
+        "noise_free_width": 0.07020330622416432,
+        "asymptotic": {
+          "center_error_sd": 0.021529498305185,
+          "center_error_mean": -0.0007261822479250217,
+          "calibrated_width": 0.07082574674745824,
+          "width_sd": 0.013192920213336283,
+          "width_quantiles": [
+            0.08922982117837194,
+            0.10772283062517363,
+            0.12408126291957745
+          ],
+          "mean_width_over_noise_free": 1.5235976591944762,
+          "missed_low": 3,
+          "missed_high": 11,
+          "plugin_width": 0.10761055996381393
+        },
+        "deconvolution": {
+          "center_error_sd": 0.02153174025238276,
+          "center_error_mean": -0.00017036568506877624,
+          "calibrated_width": 0.07083312209741759,
+          "width_sd": 0.006411618467586335,
+          "width_quantiles": [
+            0.07764406429332471,
+            0.08535554875465709,
+            0.0943013458069885
+          ],
+          "mean_width_over_noise_free": 1.2187193832394256,
+          "missed_low": 23,
+          "missed_high": 26
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84058112,
+        "peak_rss_bytes": 159088640,
+        "traced_peak_per_trial_bytes": 1620836
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 31008,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999975812656934,
+      "noise_sd": 0.0007256191950464395,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.002983852433327168,
+      "summary": {
+        "trials": 1000,
+        "n": 31008,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.979,
+          "mean_width": 0.004321705580060027,
+          "coverage_95_percent_interval": [
+            0.96807766481959,
+            0.9869548077096123
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.892,
+          "mean_width": 0.0029622449789856484,
+          "coverage_95_percent_interval": [
+            0.8710962391196384,
+            0.9105609670178914
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 979,
+        "deconvolution": 892
+      },
+      "nonprivate_wald": {
+        "covered": 908,
+        "coverage": 0.908,
+        "coverage_95_percent_interval": [
+          0.8883642274815264,
+          0.9251915548222696
+        ],
+        "mean_width": 0.002983264163725522
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.012043708498822525,
+          "p10": 0.011800737807061524,
+          "p90": 0.012904524680925534
+        },
+        "fit_seconds": {
+          "median": 0.005955666507361457,
+          "p10": 0.0056277715018950404,
+          "p90": 0.006485503789735958
+        },
+        "asymptotic_seconds": {
+          "median": 0.0002083329891320318,
+          "p10": 0.00018303781980648636,
+          "p90": 0.00024287468986585738
+        },
+        "deconvolution_interval_seconds": {
+          "median": 2.145799226127565e-05,
+          "p10": 1.899997005239129e-05,
+          "p90": 2.541701542213559e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999975812656933,
+        "noise_sd_of_replicate_average": 7.256191950464396e-05,
+        "noise_free_width": 0.002983852433327168,
+        "asymptotic": {
+          "center_error_sd": 0.0008954246650474627,
+          "center_error_mean": -4.2881584439489254e-05,
+          "calibrated_width": 0.0029456850159302523,
+          "width_sd": 0.00044719320319227716,
+          "width_quantiles": [
+            0.0037528424154249173,
+            0.004322729736343678,
+            0.004884914324524781
+          ],
+          "mean_width_over_noise_free": 1.4483643801516939,
+          "missed_low": 10,
+          "missed_high": 11,
+          "plugin_width": 0.004337648991965738
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0008975020347096264,
+          "center_error_mean": -2.1964556005348633e-05,
+          "calibrated_width": 0.0029525189539769104,
+          "width_sd": 0.0003394887592312361,
+          "width_quantiles": [
+            0.002530305839003427,
+            0.0029530494306658772,
+            0.0033977313827399493
+          ],
+          "mean_width_over_noise_free": 0.9927585378887434,
+          "missed_low": 47,
+          "missed_high": 61
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84549632,
+        "peak_rss_bytes": 367796224,
+        "traced_peak_per_trial_bytes": 34055068
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 31008,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999975812656934,
+      "noise_sd": 0.0007256191950464395,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.002983852433327168,
+      "summary": {
+        "trials": 1000,
+        "n": 31008,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.972,
+          "mean_width": 0.003897650910764192,
+          "coverage_95_percent_interval": [
+            0.959785112626505,
+            0.9813153138044763
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.895,
+          "mean_width": 0.002894748899878449,
+          "coverage_95_percent_interval": [
+            0.8743231515446935,
+            0.9133151751754699
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 972,
+        "deconvolution": 895
+      },
+      "nonprivate_wald": {
+        "covered": 908,
+        "coverage": 0.908,
+        "coverage_95_percent_interval": [
+          0.8883642274815264,
+          0.9251915548222696
+        ],
+        "mean_width": 0.002983264163725522
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.04092741649947129,
+          "p10": 0.04014450859976933,
+          "p90": 0.042113657959271224
+        },
+        "fit_seconds": {
+          "median": 0.006418333476176485,
+          "p10": 0.00613754186197184,
+          "p90": 0.006863133044680581
+        },
+        "asymptotic_seconds": {
+          "median": 0.00020475051132962108,
+          "p10": 0.0001812499831430614,
+          "p90": 0.0002335963712539524
+        },
+        "deconvolution_interval_seconds": {
+          "median": 2.079148543998599e-05,
+          "p10": 1.85410026460886e-05,
+          "p90": 2.475830842740834e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 0.7999975812656933,
+        "noise_sd_of_replicate_average": 3.628095975232198e-05,
+        "noise_free_width": 0.002983852433327168,
+        "asymptotic": {
+          "center_error_sd": 0.0008887089166076733,
+          "center_error_mean": -5.172421344406097e-05,
+          "calibrated_width": 0.0029235921695724898,
+          "width_sd": 0.00021881566499514955,
+          "width_quantiles": [
+            0.0036220771182152835,
+            0.0039023023783802957,
+            0.004182415468842326
+          ],
+          "mean_width_over_noise_free": 1.3062478784911242,
+          "missed_low": 12,
+          "missed_high": 16,
+          "plugin_width": 0.0039185694151214635
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0008890397424343325,
+          "center_error_mean": -3.471417337830712e-05,
+          "calibrated_width": 0.002924680489694229,
+          "width_sd": 0.00018188254964365846,
+          "width_quantiles": [
+            0.0026582365033129495,
+            0.002898608776061684,
+            0.0031264450499693284
+          ],
+          "mean_width_over_noise_free": 0.970138089788387,
+          "missed_low": 42,
+          "missed_high": 63
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84008960,
+        "peak_rss_bytes": 163352576,
+        "traced_peak_per_trial_bytes": 34057500
+      },
+      "target_r": 0.8,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 19845,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.0,
+      "noise_sd": 0.0011337868480725624,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.0037298268184840643,
+      "summary": {
+        "trials": 1000,
+        "n": 19845,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.984,
+          "mean_width": 0.005605312210488077,
+          "coverage_95_percent_interval": [
+            0.9741467509186107,
+            0.990827680730778
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.917,
+          "mean_width": 0.0038373177033636124,
+          "coverage_95_percent_interval": [
+            0.8981467032444306,
+            0.9333510681911584
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 984,
+        "deconvolution": 917
+      },
+      "nonprivate_wald": {
+        "covered": 911,
+        "coverage": 0.911,
+        "coverage_95_percent_interval": [
+          0.8916189999400463,
+          0.9279175354602718
+        ],
+        "mean_width": 0.0037281782730092796
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.007130333018722013,
+          "p10": 0.0070297959027811885,
+          "p90": 0.007381971203722059
+        },
+        "fit_seconds": {
+          "median": 0.005621312506264076,
+          "p10": 0.005438891076482833,
+          "p90": 0.006166149734053761
+        },
+        "asymptotic_seconds": {
+          "median": 0.00016818748554214835,
+          "p10": 0.00015445378958247601,
+          "p90": 0.00021103338222019374
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.775001874193549e-05,
+          "p10": 1.650000922381878e-05,
+          "p90": 2.2671150509268047e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.0,
+        "noise_sd_of_replicate_average": 0.00011337868480725624,
+        "noise_free_width": 0.003729826818484064,
+        "asymptotic": {
+          "center_error_sd": 0.0010984486020658925,
+          "center_error_mean": -4.8293559462300183e-05,
+          "calibrated_width": 0.003613574334255715,
+          "width_sd": 0.0006424737018705128,
+          "width_quantiles": [
+            0.004763535000366548,
+            0.005598325497350509,
+            0.006427260315369443
+          ],
+          "mean_width_over_noise_free": 1.502834443333827,
+          "missed_low": 7,
+          "missed_high": 9,
+          "plugin_width": 0.00561395514408622
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0011015921232968393,
+          "center_error_mean": -1.9103084825752403e-05,
+          "calibrated_width": 0.003623915598851959,
+          "width_sd": 0.00044705563556693477,
+          "width_quantiles": [
+            0.003287624381279358,
+            0.003832966071695837,
+            0.004392618103267876
+          ],
+          "mean_width_over_noise_free": 1.0288192696633665,
+          "missed_low": 44,
+          "missed_high": 39
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83988480,
+        "peak_rss_bytes": 175030272,
+        "traced_peak_per_trial_bytes": 32299108
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 19845,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.0,
+      "noise_sd": 0.0011337868480725624,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.0037298268184840643,
+      "summary": {
+        "trials": 1000,
+        "n": 19845,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.976,
+          "mean_width": 0.0049810616357832465,
+          "coverage_95_percent_interval": [
+            0.9644993614686604,
+            0.9845636167664918
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.904,
+          "mean_width": 0.0036443464641386977,
+          "coverage_95_percent_interval": [
+            0.8840333566371232,
+            0.9215479637525931
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 976,
+        "deconvolution": 904
+      },
+      "nonprivate_wald": {
+        "covered": 911,
+        "coverage": 0.911,
+        "coverage_95_percent_interval": [
+          0.8916189999400463,
+          0.9279175354602718
+        ],
+        "mean_width": 0.0037281782730092796
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.026483687513973564,
+          "p10": 0.026201633998425677,
+          "p90": 0.027354120812378823
+        },
+        "fit_seconds": {
+          "median": 0.006078895996324718,
+          "p10": 0.00590836662449874,
+          "p90": 0.006429786875378341
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018412500503472984,
+          "p10": 0.0001716670172754675,
+          "p90": 0.00021326669375412166
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.937500201165676e-05,
+          "p10": 1.7874990589916706e-05,
+          "p90": 2.241699257865548e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.0,
+        "noise_sd_of_replicate_average": 5.668934240362812e-05,
+        "noise_free_width": 0.003729826818484064,
+        "asymptotic": {
+          "center_error_sd": 0.0010922905045139403,
+          "center_error_mean": -5.270425470441781e-05,
+          "calibrated_width": 0.003593315996068816,
+          "width_sd": 0.00031635710995691696,
+          "width_quantiles": [
+            0.0045652202932567,
+            0.00499541812725951,
+            0.0053824946785479555
+          ],
+          "mean_width_over_noise_free": 1.3354672691767844,
+          "missed_low": 13,
+          "missed_high": 11,
+          "plugin_width": 0.004992336655333547
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0010925926170152983,
+          "center_error_mean": -2.9931545591356746e-05,
+          "calibrated_width": 0.0035943098577560285,
+          "width_sd": 0.00024794520655573623,
+          "width_quantiles": [
+            0.0033249705036066226,
+            0.003644244002324215,
+            0.003966139678096392
+          ],
+          "mean_width_over_noise_free": 0.9770819508504396,
+          "missed_low": 45,
+          "missed_high": 51
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85794816,
+        "peak_rss_bytes": 168493056,
+        "traced_peak_per_trial_bytes": 33889188
+      },
+      "target_r": 1.0,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 13781,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.20001088450183,
+      "noise_sd": 0.001632682679050867,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.0044758327794877095,
+      "summary": {
+        "trials": 1000,
+        "n": 13781,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.988,
+          "mean_width": 0.006960172889231703,
+          "coverage_95_percent_interval": [
+            0.9791323204089633,
+            0.9937844744404047
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.919,
+          "mean_width": 0.004829293993682714,
+          "coverage_95_percent_interval": [
+            0.9003283010315123,
+            0.9351564602915088
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 988,
+        "deconvolution": 919
+      },
+      "nonprivate_wald": {
+        "covered": 909,
+        "coverage": 0.909,
+        "coverage_95_percent_interval": [
+          0.8894485058981306,
+          0.9261008700575203
+        ],
+        "mean_width": 0.004475556193624931
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.004586979513987899,
+          "p10": 0.004508583882125094,
+          "p90": 0.004761408094782382
+        },
+        "fit_seconds": {
+          "median": 0.0055212499864865094,
+          "p10": 0.005356095812749118,
+          "p90": 0.005909067316679284
+        },
+        "asymptotic_seconds": {
+          "median": 0.00015433301450684667,
+          "p10": 0.00014499579556286334,
+          "p90": 0.00018885062891058624
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.6792007954791188e-05,
+          "p10": 1.5791872283443808e-05,
+          "p90": 2.071631024591625e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.20001088450183,
+        "noise_sd_of_replicate_average": 0.0001632682679050867,
+        "noise_free_width": 0.004475832779487709,
+        "asymptotic": {
+          "center_error_sd": 0.0013326107576288315,
+          "center_error_mean": 3.698935719405044e-05,
+          "calibrated_width": 0.004383899276000666,
+          "width_sd": 0.0009558543042336524,
+          "width_quantiles": [
+            0.005747886340295083,
+            0.006986977325687815,
+            0.008147986532758477
+          ],
+          "mean_width_over_noise_free": 1.55505650727826,
+          "missed_low": 5,
+          "missed_high": 7,
+          "plugin_width": 0.007007976751938409
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0013316024481925086,
+          "center_error_mean": 7.965901005294862e-05,
+          "calibrated_width": 0.004380582233133815,
+          "width_sd": 0.0005905812946547873,
+          "width_quantiles": [
+            0.004064653767328103,
+            0.004808853543399688,
+            0.005575158907876243
+          ],
+          "mean_width_over_noise_free": 1.07897104999429,
+          "missed_low": 41,
+          "missed_high": 40
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85827584,
+        "peak_rss_bytes": 185860096,
+        "traced_peak_per_trial_bytes": 22451172
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "rule_correct": false
+    },
+    {
+      "distribution": "beta",
+      "n": 13781,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.20001088450183,
+      "noise_sd": 0.001632682679050867,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.0044758327794877095,
+      "summary": {
+        "trials": 1000,
+        "n": 13781,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.972,
+          "mean_width": 0.006128136388386192,
+          "coverage_95_percent_interval": [
+            0.959785112626505,
+            0.9813153138044763
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.9,
+          "mean_width": 0.004485679889194119,
+          "coverage_95_percent_interval": [
+            0.8797120634813064,
+            0.91789466564442
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 972,
+        "deconvolution": 900
+      },
+      "nonprivate_wald": {
+        "covered": 909,
+        "coverage": 0.909,
+        "coverage_95_percent_interval": [
+          0.8894485058981306,
+          0.9261008700575203
+        ],
+        "mean_width": 0.004475556193624931
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.016232395981205627,
+          "p10": 0.016042083373758943,
+          "p90": 0.01685930382227525
+        },
+        "fit_seconds": {
+          "median": 0.005991083511617035,
+          "p10": 0.005800112162251026,
+          "p90": 0.006458483915776014
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017656252020969987,
+          "p10": 0.00015832888893783093,
+          "p90": 0.00021439577103592457
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.812499249354005e-05,
+          "p10": 1.649585901759565e-05,
+          "p90": 2.2042018827050924e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.20001088450183,
+        "noise_sd_of_replicate_average": 8.163413395254335e-05,
+        "noise_free_width": 0.004475832779487709,
+        "asymptotic": {
+          "center_error_sd": 0.0013239247493831183,
+          "center_error_mean": 3.3520342926943506e-05,
+          "calibrated_width": 0.004355324851667282,
+          "width_sd": 0.0004483552815946022,
+          "width_quantiles": [
+            0.005563299088377993,
+            0.0061246568225094555,
+            0.006707548038285227
+          ],
+          "mean_width_over_noise_free": 1.3691611573316198,
+          "missed_low": 14,
+          "missed_high": 14,
+          "plugin_width": 0.006126067562590177
+        },
+        "deconvolution": {
+          "center_error_sd": 0.001327381139037681,
+          "center_error_mean": 6.412838988530101e-05,
+          "calibrated_width": 0.0043666953617862115,
+          "width_sd": 0.00032599070390042467,
+          "width_quantiles": [
+            0.004083334607930367,
+            0.004470556369252754,
+            0.004918567966473148
+          ],
+          "mean_width_over_noise_free": 1.0022000620200868,
+          "missed_low": 45,
+          "missed_high": 55
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84086784,
+        "peak_rss_bytes": 161628160,
+        "traced_peak_per_trial_bytes": 33920196
+      },
+      "target_r": 1.2,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 11743,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.299978055481335,
+      "noise_sd": 0.0019160350847313293,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.004848693014775048,
+      "summary": {
+        "trials": 1000,
+        "n": 11743,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.985,
+          "mean_width": 0.007723039779614185,
+          "coverage_95_percent_interval": [
+            0.9753802999029655,
+            0.9915809502499656
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.932,
+          "mean_width": 0.005428827221121177,
+          "coverage_95_percent_interval": [
+            0.9145869498085615,
+            0.9468119002393963
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 985,
+        "deconvolution": 932
+      },
+      "nonprivate_wald": {
+        "covered": 893,
+        "coverage": 0.893,
+        "coverage_95_percent_interval": [
+          0.8721713558829313,
+          0.9114795633574845
+        ],
+        "mean_width": 0.004849143868608554
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.003901145508280024,
+          "p10": 0.003822412504814565,
+          "p90": 0.004070308001246303
+        },
+        "fit_seconds": {
+          "median": 0.005529833026230335,
+          "p10": 0.005353674694197253,
+          "p90": 0.006052670517237857
+        },
+        "asymptotic_seconds": {
+          "median": 0.00015920851728878915,
+          "p10": 0.00014624575269408523,
+          "p90": 0.00021190394181758168
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.706249895505607e-05,
+          "p10": 1.5708873979747297e-05,
+          "p90": 2.192119136452675e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.2999780554813347,
+        "noise_sd_of_replicate_average": 0.00019160350847313294,
+        "noise_free_width": 0.004848693014775047,
+        "asymptotic": {
+          "center_error_sd": 0.0014689007372088812,
+          "center_error_mean": -5.486667140039175e-05,
+          "calibrated_width": 0.004832253410459439,
+          "width_sd": 0.001104454527415406,
+          "width_quantiles": [
+            0.006320934940605161,
+            0.007706161323099536,
+            0.009161267848710186
+          ],
+          "mean_width_over_noise_free": 1.5928085684287216,
+          "missed_low": 4,
+          "missed_high": 11,
+          "plugin_width": 0.007753667021259014
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0014690555338229962,
+          "center_error_mean": -6.61467396117632e-06,
+          "calibrated_width": 0.004832762646003773,
+          "width_sd": 0.0006582240714051827,
+          "width_quantiles": [
+            0.004596977451250084,
+            0.005398852356511663,
+            0.006369318835576665
+          ],
+          "mean_width_over_noise_free": 1.1196475430756974,
+          "missed_low": 27,
+          "missed_high": 41
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 86073344,
+        "peak_rss_bytes": 155451392,
+        "traced_peak_per_trial_bytes": 19141460
+      },
+      "target_r": 1.3,
+      "prediction": "near_nominal",
+      "observed": "overcover",
+      "rule_correct": false
+    },
+    {
+      "distribution": "beta",
+      "n": 11743,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.299978055481335,
+      "noise_sd": 0.0019160350847313293,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.004848693014775048,
+      "summary": {
+        "trials": 1000,
+        "n": 11743,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.973,
+          "mean_width": 0.006686006524365228,
+          "coverage_95_percent_interval": [
+            0.9609582531940863,
+            0.9821330940745953
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.901,
+          "mean_width": 0.004918000951009655,
+          "coverage_95_percent_interval": [
+            0.8807915173137935,
+            0.9188088710530312
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 973,
+        "deconvolution": 901
+      },
+      "nonprivate_wald": {
+        "covered": 893,
+        "coverage": 0.893,
+        "coverage_95_percent_interval": [
+          0.8721713558829313,
+          0.9114795633574845
+        ],
+        "mean_width": 0.004849143868608554
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.013897666474804282,
+          "p10": 0.013559949671616778,
+          "p90": 0.014774236886296421
+        },
+        "fit_seconds": {
+          "median": 0.006080771010601893,
+          "p10": 0.005799854185897857,
+          "p90": 0.006720008130650967
+        },
+        "asymptotic_seconds": {
+          "median": 0.00018741702660918236,
+          "p10": 0.00016087087569758297,
+          "p90": 0.00023216669796966016
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.9645493011921644e-05,
+          "p10": 1.7000007210299374e-05,
+          "p90": 2.4915969697758554e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.2999780554813347,
+        "noise_sd_of_replicate_average": 9.580175423656647e-05,
+        "noise_free_width": 0.004848693014775047,
+        "asymptotic": {
+          "center_error_sd": 0.0014543301619560616,
+          "center_error_mean": -4.6972693246876805e-05,
+          "calibrated_width": 0.0047843204833567,
+          "width_sd": 0.0005281944077689391,
+          "width_quantiles": [
+            0.0059947650041380805,
+            0.0066924729383691095,
+            0.007381080404942153
+          ],
+          "mean_width_over_noise_free": 1.3789296422750374,
+          "missed_low": 9,
+          "missed_high": 18,
+          "plugin_width": 0.006718169761999139
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0014557927101477703,
+          "center_error_mean": -1.2258741419386987e-05,
+          "calibrated_width": 0.004789131838752146,
+          "width_sd": 0.00035951307551105634,
+          "width_quantiles": [
+            0.0044471367005956995,
+            0.004920202838807536,
+            0.005414642364239891
+          ],
+          "mean_width_over_noise_free": 1.0142941481391814,
+          "missed_low": 44,
+          "missed_high": 55
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83554304,
+        "peak_rss_bytes": 218914816,
+        "traced_peak_per_trial_bytes": 33800372
+      },
+      "target_r": 1.3,
+      "prediction": "near_nominal",
+      "observed": "near_nominal",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 10125,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.4,
+      "noise_sd": 0.002222222222222222,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.00522175754587769,
+      "summary": {
+        "trials": 1000,
+        "n": 10125,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.985,
+          "mean_width": 0.008431743091065903,
+          "coverage_95_percent_interval": [
+            0.9753802999029655,
+            0.9915809502499656
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.932,
+          "mean_width": 0.006008546109837766,
+          "coverage_95_percent_interval": [
+            0.9145869498085615,
+            0.9468119002393963
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 985,
+        "deconvolution": 932
+      },
+      "nonprivate_wald": {
+        "covered": 903,
+        "coverage": 0.903,
+        "coverage_95_percent_interval": [
+          0.8829521560197129,
+          0.9206355281703765
+        ],
+        "mean_width": 0.005222094530196978
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.0033508330234326422,
+          "p10": 0.0032641578058246524,
+          "p90": 0.0035974666301626713
+        },
+        "fit_seconds": {
+          "median": 0.0055880209838505834,
+          "p10": 0.00536924172192812,
+          "p90": 0.006188216723967343
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001663959992583841,
+          "p10": 0.000146699690958485,
+          "p90": 0.00022054616129025818
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.7583020962774754e-05,
+          "p10": 1.5666009858250618e-05,
+          "p90": 2.3462180979549885e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3999999999999997,
+        "noise_sd_of_replicate_average": 0.00022222222222222218,
+        "noise_free_width": 0.00522175754587769,
+        "asymptotic": {
+          "center_error_sd": 0.0016272968082274356,
+          "center_error_mean": -3.1713122752731414e-05,
+          "calibrated_width": 0.005353330114278903,
+          "width_sd": 0.0012263687962619431,
+          "width_quantiles": [
+            0.006786518456674828,
+            0.008442422839650854,
+            0.009993184260679033
+          ],
+          "mean_width_over_noise_free": 1.6147327823985878,
+          "missed_low": 4,
+          "missed_high": 11,
+          "plugin_width": 0.008534636505862309
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0016282436664431963,
+          "center_error_mean": 2.299748424718262e-05,
+          "calibrated_width": 0.005356445000619709,
+          "width_sd": 0.000700481894006659,
+          "width_quantiles": [
+            0.0051256857137726595,
+            0.005960965165078963,
+            0.006933180043581333
+          ],
+          "mean_width_over_noise_free": 1.150675047059817,
+          "missed_low": 36,
+          "missed_high": 32
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84865024,
+        "peak_rss_bytes": 325361664,
+        "traced_peak_per_trial_bytes": 16513828
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 10125,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4,
+      "noise_sd": 0.002222222222222222,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.00522175754587769,
+      "summary": {
+        "trials": 1000,
+        "n": 10125,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.976,
+          "mean_width": 0.007293942402426708,
+          "coverage_95_percent_interval": [
+            0.9644993614686604,
+            0.9845636167664918
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.911,
+          "mean_width": 0.005402517118586108,
+          "coverage_95_percent_interval": [
+            0.8916189999400463,
+            0.9279175354602718
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 976,
+        "deconvolution": 911
+      },
+      "nonprivate_wald": {
+        "covered": 903,
+        "coverage": 0.903,
+        "coverage_95_percent_interval": [
+          0.8829521560197129,
+          0.9206355281703765
+        ],
+        "mean_width": 0.005222094530196978
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.011803958506789058,
+          "p10": 0.011655629484448583,
+          "p90": 0.012249033292755484
+        },
+        "fit_seconds": {
+          "median": 0.006369228969560936,
+          "p10": 0.006082150328438729,
+          "p90": 0.006993691268144176
+        },
+        "asymptotic_seconds": {
+          "median": 0.00017877048230729997,
+          "p10": 0.00015827861498109996,
+          "p90": 0.00022235385258682073
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.85410026460886e-05,
+          "p10": 1.650000922381878e-05,
+          "p90": 2.341700019314885e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.3999999999999997,
+        "noise_sd_of_replicate_average": 0.00011111111111111109,
+        "noise_free_width": 0.00522175754587769,
+        "asymptotic": {
+          "center_error_sd": 0.0016096649110982687,
+          "center_error_mean": -3.1839388077591734e-05,
+          "calibrated_width": 0.005295326334393013,
+          "width_sd": 0.0006347114334770976,
+          "width_quantiles": [
+            0.00648097868735642,
+            0.007282220532126182,
+            0.008130459577576642
+          ],
+          "mean_width_over_noise_free": 1.3968366662647715,
+          "missed_low": 9,
+          "missed_high": 15,
+          "plugin_width": 0.007329041636027242
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0016104351186158373,
+          "center_error_mean": 4.062886706201696e-06,
+          "calibrated_width": 0.005297860091650569,
+          "width_sd": 0.0004165811574116191,
+          "width_quantiles": [
+            0.004880420054233003,
+            0.00538554474982203,
+            0.005955285393180082
+          ],
+          "mean_width_over_noise_free": 1.0346166154058836,
+          "missed_low": 50,
+          "missed_high": 39
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84254720,
+        "peak_rss_bytes": 155070464,
+        "traced_peak_per_trial_bytes": 33851940
+      },
+      "target_r": 1.4,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "beta",
+      "n": 7752,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.5999951625313868,
+      "noise_sd": 0.002902476780185758,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.005967704866654336,
+      "summary": {
+        "trials": 1000,
+        "n": 7752,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.983,
+          "mean_width": 0.010063620125816056,
+          "coverage_95_percent_interval": [
+            0.9729205031351928,
+            0.9900664874072834
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.943,
+          "mean_width": 0.007383929437181169,
+          "coverage_95_percent_interval": [
+            0.9267772705393374,
+            0.9565464180630414
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 983,
+        "deconvolution": 943
+      },
+      "nonprivate_wald": {
+        "covered": 901,
+        "coverage": 0.901,
+        "coverage_95_percent_interval": [
+          0.8807915173137935,
+          0.9188088710530312
+        ],
+        "mean_width": 0.005967132209712272
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 1
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.002561499975854531,
+          "p10": 0.0024986585893202575,
+          "p90": 0.0027103127969894556
+        },
+        "fit_seconds": {
+          "median": 0.005565667001064867,
+          "p10": 0.005365196510683745,
+          "p90": 0.006102703814394772
+        },
+        "asymptotic_seconds": {
+          "median": 0.00016308348858729005,
+          "p10": 0.00014665855560451745,
+          "p90": 0.0002185208781156689
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.7415964975953102e-05,
+          "p10": 1.5708873979747297e-05,
+          "p90": 2.3049383889883758e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.5999951625313866,
+        "noise_sd_of_replicate_average": 0.00029024767801857584,
+        "noise_free_width": 0.005967704866654336,
+        "asymptotic": {
+          "center_error_sd": 0.0018519758052761056,
+          "center_error_mean": 5.584798871901087e-05,
+          "calibrated_width": 0.006092458240669551,
+          "width_sd": 0.0016301177253906596,
+          "width_quantiles": [
+            0.007910781601923867,
+            0.010177591910994654,
+            0.012120281976934034
+          ],
+          "mean_width_over_noise_free": 1.686346820206946,
+          "missed_low": 9,
+          "missed_high": 8,
+          "plugin_width": 0.010206467358752263
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0018542734027162404,
+          "center_error_mean": 0.00011977288953398235,
+          "calibrated_width": 0.0061000166636349116,
+          "width_sd": 0.0008256818419285064,
+          "width_quantiles": [
+            0.006321748603476091,
+            0.0073578816024473526,
+            0.008455246994694443
+          ],
+          "mean_width_over_noise_free": 1.2373147805013367,
+          "missed_low": 33,
+          "missed_high": 24
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83615744,
+        "peak_rss_bytes": 274706432,
+        "traced_peak_per_trial_bytes": 12660076
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 7752,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.5999951625313868,
+      "noise_sd": 0.002902476780185758,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.005967704866654336,
+      "summary": {
+        "trials": 1000,
+        "n": 7752,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.975,
+          "mean_width": 0.008597832381677504,
+          "coverage_95_percent_interval": [
+            0.9633151769480407,
+            0.9837574643032866
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.917,
+          "mean_width": 0.0064990698994002085,
+          "coverage_95_percent_interval": [
+            0.8981467032444306,
+            0.9333510681911584
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 975,
+        "deconvolution": 917
+      },
+      "nonprivate_wald": {
+        "covered": 901,
+        "coverage": 0.901,
+        "coverage_95_percent_interval": [
+          0.8807915173137935,
+          0.9188088710530312
+        ],
+        "mean_width": 0.005967132209712272
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.011641688004601747,
+          "p10": 0.011480428918730468,
+          "p90": 0.012215646222466603
+        },
+        "fit_seconds": {
+          "median": 0.006097645469708368,
+          "p10": 0.00579628751729615,
+          "p90": 0.006680287816561758
+        },
+        "asymptotic_seconds": {
+          "median": 0.000170291488757357,
+          "p10": 0.0001531577028799802,
+          "p90": 0.00021276668994687497
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.791701652109623e-05,
+          "p10": 1.6250007320195436e-05,
+          "p90": 2.2374972468242048e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 1.5999951625313866,
+        "noise_sd_of_replicate_average": 0.00014512383900928792,
+        "noise_free_width": 0.005967704866654336,
+        "asymptotic": {
+          "center_error_sd": 0.001828906696003516,
+          "center_error_mean": 5.413567936367247e-05,
+          "calibrated_width": 0.006016567624554434,
+          "width_sd": 0.0008594778374103383,
+          "width_quantiles": [
+            0.0074507841366301284,
+            0.008644013343806656,
+            0.009689087191174261
+          ],
+          "mean_width_over_noise_free": 1.4407268076743365,
+          "missed_low": 17,
+          "missed_high": 8,
+          "plugin_width": 0.00860981998529742
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0018295318706907406,
+          "center_error_mean": 9.637056238725328e-05,
+          "calibrated_width": 0.0060186242662579525,
+          "width_sd": 0.0005003838785400177,
+          "width_quantiles": [
+            0.005846160049898635,
+            0.0065063765597770384,
+            0.00714314726627952
+          ],
+          "mean_width_over_noise_free": 1.0890400991032538,
+          "missed_low": 47,
+          "missed_high": 36
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 84340736,
+        "peak_rss_bytes": 362815488,
+        "traced_peak_per_trial_bytes": 33750668
+      },
+      "target_r": 1.6,
+      "prediction": "overcover",
+      "observed": "near_nominal",
+      "rule_correct": false
+    },
+    {
+      "distribution": "beta",
+      "n": 4961,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 2.000050392431065,
+      "noise_sd": 0.004535375932271719,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.007459841592008963,
+      "summary": {
+        "trials": 1000,
+        "n": 4961,
+        "replicates": 100,
+        "mu": 0.5,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.982,
+          "mean_width": 0.013766330080570332,
+          "coverage_95_percent_interval": [
+            0.9717009587509808,
+            0.9892980520705859
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.971,
+          "mean_width": 0.010688641317332461,
+          "coverage_95_percent_interval": [
+            0.9586152808835551,
+            0.9804940626756153
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 982,
+        "deconvolution": 971
+      },
+      "nonprivate_wald": {
+        "covered": 889,
+        "coverage": 0.889,
+        "coverage_95_percent_interval": [
+          0.8678739382409134,
+          0.907802092795809
+        ],
+        "mean_width": 0.007461773951460106
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 1
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.001632208499358967,
+          "p10": 0.001587491581449285,
+          "p90": 0.0017555249796714634
+        },
+        "fit_seconds": {
+          "median": 0.0055403540027327836,
+          "p10": 0.00537744970060885,
+          "p90": 0.006040142028359697
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001559375086799264,
+          "p10": 0.00014307884266600012,
+          "p90": 0.00021167080849409105
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.679197885096073e-05,
+          "p10": 1.54580338858068e-05,
+          "p90": 2.2837205324321986e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 2.000050392431065,
+        "noise_sd_of_replicate_average": 0.0004535375932271719,
+        "noise_free_width": 0.007459841592008962,
+        "asymptotic": {
+          "center_error_sd": 0.0023872357673907782,
+          "center_error_mean": -6.115841771623154e-05,
+          "calibrated_width": 0.007853306820762004,
+          "width_sd": 0.00267953250588319,
+          "width_quantiles": [
+            0.010384283065642829,
+            0.013969624533574532,
+            0.016988813546337134
+          ],
+          "mean_width_over_noise_free": 1.8453917433470608,
+          "missed_low": 11,
+          "missed_high": 7,
+          "plugin_width": 0.014023744627234432
+        },
+        "deconvolution": {
+          "center_error_sd": 0.002388582961827304,
+          "center_error_mean": 3.5797498797051354e-05,
+          "calibrated_width": 0.007857738696072262,
+          "width_sd": 0.0012075586494054485,
+          "width_quantiles": [
+            0.009142313559141335,
+            0.010593817446139353,
+            0.01221859972145815
+          ],
+          "mean_width_over_noise_free": 1.4328241673096938,
+          "missed_low": 14,
+          "missed_high": 15
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 83595264,
+        "peak_rss_bytes": 254550016,
+        "traced_peak_per_trial_bytes": 8127492
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    },
+    {
+      "distribution": "beta",
+      "n": 4961,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 2.000050392431065,
+      "noise_sd": 0.004535375932271719,
+      "population": {
+        "mean": 0.2857142857142857,
+        "sd": 0.15971914124998499,
+        "discrete": false
+      },
+      "oracle_width": 0.007459841592008963,
+      "summary": {
+        "trials": 1000,
+        "n": 4961,
+        "replicates": 400,
+        "mu": 1.0,
+        "nominal_coverage": 0.9,
+        "model": "reference",
+        "noise_multiplier": 1.125,
+        "seed": 20261211,
+        "deconvolution_converged": 1000,
+        "privacy": "paper asymptotic calibration; not a finite privacy guarantee",
+        "streams": "matched: caller-supplied datasets and per-trial streams",
+        "asymptotic": {
+          "coverage": 0.976,
+          "mean_width": 0.011398732752366516,
+          "coverage_95_percent_interval": [
+            0.9644993614686604,
+            0.9845636167664918
+          ]
+        },
+        "deconvolution": {
+          "coverage": 0.94,
+          "mean_width": 0.009112139510918087,
+          "coverage_95_percent_interval": [
+            0.9234395095959226,
+            0.9539049645775156
+          ]
+        },
+        "distribution": "beta",
+        "true_mean": 0.2857142857142857
+      },
+      "covered_counts": {
+        "asymptotic": 976,
+        "deconvolution": 940
+      },
+      "nonprivate_wald": {
+        "covered": 889,
+        "coverage": 0.889,
+        "coverage_95_percent_interval": [
+          0.8678739382409134,
+          0.907802092795809
+        ],
+        "mean_width": 0.007461773951460106
+      },
+      "deconvolution_convergence_rate": 1.0,
+      "diagnostics": {
+        "asymptotic": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "signal_variance_clamped_at_zero": 0
+        },
+        "deconvolution": {
+          "nonfinite_endpoints": 0,
+          "inverted_intervals": 0,
+          "zero_width_intervals": 0,
+          "not_converged": 0
+        }
+      },
+      "timing": {
+        "release_seconds": {
+          "median": 0.005651208513882011,
+          "p10": 0.005558820837177336,
+          "p90": 0.005808558018179611
+        },
+        "fit_seconds": {
+          "median": 0.006083979475079104,
+          "p10": 0.005939696123823524,
+          "p90": 0.006468966737156734
+        },
+        "asymptotic_seconds": {
+          "median": 0.0001573544868733734,
+          "p10": 0.0001477047859225422,
+          "p90": 0.00019212497863918543
+        },
+        "deconvolution_interval_seconds": {
+          "median": 1.6625039279460907e-05,
+          "p10": 1.5624973457306623e-05,
+          "p90": 2.0374957239255308e-05
+        }
+      },
+      "analysis": {
+        "noise_sd_over_sampling_sd": 2.000050392431065,
+        "noise_sd_of_replicate_average": 0.00022676879661358596,
+        "noise_free_width": 0.007459841592008962,
+        "asymptotic": {
+          "center_error_sd": 0.0023599085761456706,
+          "center_error_mean": -4.21193551013766e-05,
+          "calibrated_width": 0.007763408361494182,
+          "width_sd": 0.001413157032235567,
+          "width_quantiles": [
+            0.009486317768829711,
+            0.011435161679692163,
+            0.013094277890738215
+          ],
+          "mean_width_over_noise_free": 1.5280127080147283,
+          "missed_low": 10,
+          "missed_high": 14,
+          "plugin_width": 0.011433667916820987
+        },
+        "deconvolution": {
+          "center_error_sd": 0.0023564510771868085,
+          "center_error_mean": 1.4355352200666693e-05,
+          "calibrated_width": 0.0077520342020888505,
+          "width_sd": 0.0006921555959860515,
+          "width_quantiles": [
+            0.00821786790795353,
+            0.009078440371738022,
+            0.010001457362894973
+          ],
+          "mean_width_over_noise_free": 1.221492359928806,
+          "missed_low": 26,
+          "missed_high": 34
+        }
+      },
+      "memory": {
+        "baseline_rss_bytes": 85327872,
+        "peak_rss_bytes": 190832640,
+        "traced_peak_per_trial_bytes": 31947492
+      },
+      "target_r": 2.0,
+      "prediction": "overcover",
+      "observed": "overcover",
+      "rule_correct": true
+    }
+  ],
+  "trials_csv": "benchmarks/coverage_validation_trials.csv",
+  "notes": "Empirical validation on synthetic data; not a coverage or privacy guarantee."
+}

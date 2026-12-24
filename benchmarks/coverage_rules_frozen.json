@@ -1,0 +1,2406 @@
+{
+  "frozen_at_utc": "2026-12-11T23:33:33.955187+00:00",
+  "sha256_of_body": "67709614bf21ae6a077b4e7a8626016691821ea5fae6175cd0f78dafb31015bf",
+  "rules": {
+    "universal": {
+      "threshold": 1.3,
+      "statement": "near nominal iff r <= 1.3"
+    },
+    "b_threshold": {
+      "a": 0.39607615588221384,
+      "k": 0.23022556455369347,
+      "crossings": [
+        [
+          50.0,
+          0.9265309396023527
+        ],
+        [
+          100.0,
+          1.2088218021897126
+        ],
+        [
+          200.0,
+          1.3802861155390085
+        ],
+        [
+          400.0,
+          1.5827393288423066
+        ],
+        [
+          500.0,
+          1.592497569680221
+        ]
+      ],
+      "statement": "acceptable iff r <= a * B**k"
+    },
+    "continuous": {
+      "params": [
+        0.8093729162743335,
+        -0.34398260469616143,
+        1.5321798944341616,
+        0.4260797563039828
+      ],
+      "k": 0.9831744146411381,
+      "f_star": 1.082556199287406,
+      "statement": "f = sqrt(c0 + exp(c1)*(1+r^2)^c2 * B^-c3); coverage = 2*Phi(z_.95*k*f) - 1; acceptable iff predicted coverage <= .92"
+    },
+    "r_only": {
+      "params": [
+        0.9038704730250079,
+        -3.2885420170284583,
+        1.8902066482545488
+      ],
+      "statement": "f = sqrt(c0 + exp(c1)*(1+r^2)^c2) (comparator)"
+    },
+    "development": {
+      "cells": 67,
+      "fitted_cells": 63,
+      "fit_max_r": 3.0,
+      "r_range": [
+        0.18488472925909633,
+        2.756098817499891
+      ],
+      "b_levels": [
+        50,
+        100,
+        200,
+        400,
+        500,
+        1000
+      ],
+      "in_sample_f_rmse": {
+        "continuous": 0.01981247936606569,
+        "r_only": 0.0823614023323214
+      },
+      "leave_one_b_out_f_rmse": {
+        "continuous": 0.025763107901453346,
+        "r_only": 0.12340577157599349
+      }
+    }
+  },
+  "protocol": {
+    "seed": 20261212,
+    "streams": "data: SeedSequence(seed, spawn_key=(d, 0, n)); trial i: SeedSequence(seed, spawn_key=(d, 1, i))",
+    "primary_trials": 1000,
+    "extension": "cells whose 1,000-trial 95% Clopper-Pearson interval for deconvolution coverage contains .92 are extended to 4,000 trials (trials 1001-4000 of the same streams); cells whose final interval still contains .92 are 'unresolved' and excluded from classification accuracy",
+    "observed_label": "acceptable if final coverage <= .92, conservative otherwise; legacy label as in Phase 5 (interval vs .90) is also reported for the universal rule",
+    "continuous_metrics": "f and coverage: bias, MAE, RMSE, max |error|; standardized coverage residual (obs - pred)/sqrt(pred(1-pred)/trials): mean, sd, share |z| > 2",
+    "invariance_tests": "block M vs block A at equal (distribution, B, target r): spread of f across mu; block A: monotone decrease of f in B at fixed target r",
+    "domain": "rules apply to the reference estimator, alpha = .1, the paper asymptotic calibration (sigma = 1.125*sqrt(B)/(n*mu)), data on public bounds (0, 1)"
+  },
+  "heldout_design": [
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 0.9,
+      "n": 1688,
+      "r": 0.9000047803086495,
+      "predictions": {
+        "f_continuous": 1.0684896213055852,
+        "coverage_continuous": 0.9160006434124872,
+        "f_r_only": 1.0091523866014955,
+        "coverage_r_only": 0.8973160982989112,
+        "b_threshold": 0.9748213374545707,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 1034,
+      "r": 1.1499283152026523,
+      "predictions": {
+        "f_continuous": 1.1385085624214875,
+        "coverage_continuous": 0.9344034966213246,
+        "f_r_only": 1.0427385589526237,
+        "coverage_r_only": 0.9082607867602974,
+        "b_threshold": 0.9748213374545707,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 608,
+      "r": 1.499613176289344,
+      "predictions": {
+        "f_continuous": 1.2742260625444524,
+        "coverage_continuous": 0.9606635911932071,
+        "f_r_only": 1.1179762205855295,
+        "coverage_r_only": 0.9293882932559714,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 379,
+      "r": 1.8993781266206295,
+      "predictions": {
+        "f_continuous": 1.4833162625344443,
+        "coverage_continuous": 0.9835504942511866,
+        "f_r_only": 1.2544419539881657,
+        "coverage_r_only": 0.9575066527035458,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 2.4,
+      "n": 237,
+      "r": 2.401910741260066,
+      "predictions": {
+        "f_continuous": 1.8212328019113697,
+        "coverage_continuous": 0.9967731414212553,
+        "f_r_only": 1.5131530573790704,
+        "coverage_r_only": 0.9855964282976286,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 797,
+      "r": 1.150357262709942,
+      "predictions": {
+        "f_continuous": 1.1386477509077082,
+        "coverage_continuous": 0.9344364652936243,
+        "f_r_only": 1.0428092086476697,
+        "coverage_r_only": 0.9082827800033788,
+        "b_threshold": 0.9748213374545707,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 469,
+      "r": 1.4996001599289224,
+      "predictions": {
+        "f_continuous": 1.2742201798695594,
+        "coverage_continuous": 0.9606626829356351,
+        "f_r_only": 1.1179727058692372,
+        "coverage_r_only": 0.9293874085644638,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 292,
+      "r": 1.9005113767485544,
+      "predictions": {
+        "f_continuous": 1.4839876230273907,
+        "coverage_continuous": 0.9835992004968666,
+        "f_r_only": 1.2549136493049875,
+        "coverage_r_only": 0.9575843428455602,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 7503,
+      "r": 1.1499873962767424,
+      "predictions": {
+        "f_continuous": 1.138527729603548,
+        "coverage_continuous": 0.9344080374384875,
+        "f_r_only": 1.0427482870198665,
+        "coverage_r_only": 0.9082638153582385,
+        "b_threshold": 0.9748213374545707,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 4410,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.2744009135447139,
+        "coverage_continuous": 0.9606905792438682,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 50,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 2749,
+      "r": 1.8998669325997624,
+      "predictions": {
+        "f_continuous": 1.4836057883813787,
+        "coverage_continuous": 0.9835715144989579,
+        "f_r_only": 1.254645349965776,
+        "coverage_r_only": 0.9575401675971371,
+        "b_threshold": 0.9748213374545707,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 0.9,
+      "n": 3376,
+      "r": 0.9000047803086495,
+      "predictions": {
+        "f_continuous": 1.027956971092901,
+        "coverage_continuous": 0.9035652772171308,
+        "f_r_only": 1.0091523866014955,
+        "coverage_r_only": 0.8973160982989112,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 2068,
+      "r": 1.1499283152026523,
+      "predictions": {
+        "f_continuous": 1.0824558184559863,
+        "coverage_continuous": 0.9199720182137643,
+        "f_r_only": 1.0427385589526237,
+        "coverage_r_only": 0.9082607867602974,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 1215,
+      "r": 1.5002301741250734,
+      "predictions": {
+        "f_continuous": 1.1899390339418088,
+        "coverage_continuous": 0.9456884246545911,
+        "f_r_only": 1.1181428896311847,
+        "coverage_r_only": 0.929430235192874,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 758,
+      "r": 1.899378126620629,
+      "predictions": {
+        "f_continuous": 1.3581457775358676,
+        "coverage_continuous": 0.9719340622009875,
+        "f_r_only": 1.2544419539881657,
+        "coverage_r_only": 0.9575066527035458,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 2.4,
+      "n": 475,
+      "r": 2.39938108206295,
+      "predictions": {
+        "f_continuous": 1.6341794294538081,
+        "coverage_continuous": 0.9917766461396438,
+        "f_r_only": 1.511600508772844,
+        "coverage_r_only": 0.985495781251591,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 1595,
+      "r": 1.1499965926077365,
+      "predictions": {
+        "f_continuous": 1.082473158619724,
+        "coverage_continuous": 0.9199768524613345,
+        "f_r_only": 1.0427498013354712,
+        "coverage_r_only": 0.9082642867964703,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 937,
+      "r": 1.5004001600711445,
+      "predictions": {
+        "f_continuous": 1.1900003114917186,
+        "coverage_continuous": 0.9457008366213207,
+        "f_r_only": 1.1181888303054357,
+        "coverage_r_only": 0.9294417924797758,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 584,
+      "r": 1.9005113767485542,
+      "predictions": {
+        "f_continuous": 1.3586915245743625,
+        "coverage_continuous": 0.9719971212403455,
+        "f_r_only": 1.2549136493049875,
+        "coverage_r_only": 0.9575843428455602,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 15006,
+      "r": 1.1499873962767424,
+      "predictions": {
+        "f_continuous": 1.0824708229808857,
+        "coverage_continuous": 0.9199762013246586,
+        "f_r_only": 1.0427482870198665,
+        "coverage_r_only": 0.9082638153582385,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 8820,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.1898560735882613,
+        "coverage_continuous": 0.9456716169937758,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 100,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 5497,
+      "r": 1.900039734176599,
+      "predictions": {
+        "f_continuous": 1.35846434655516,
+        "coverage_continuous": 0.9719708865190646,
+        "f_r_only": 1.2547172761374223,
+        "coverage_r_only": 0.9575520139935156,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 0.9,
+      "n": 6752,
+      "r": 0.9000047803086495,
+      "predictions": {
+        "f_continuous": 0.9967199008009914,
+        "coverage_continuous": 0.8930105296209427,
+        "f_r_only": 1.0091523866014955,
+        "coverage_r_only": 0.8973160982989112,
+        "b_threshold": 1.3413268807110112,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 4135,
+      "r": 1.150067354960757,
+      "predictions": {
+        "f_continuous": 1.0388026972493924,
+        "coverage_continuous": 0.9070288441191388,
+        "f_r_only": 1.042761454174103,
+        "coverage_r_only": 0.9082679145045855,
+        "b_threshold": 1.3413268807110112,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 2431,
+      "r": 1.499921580030659,
+      "predictions": {
+        "f_continuous": 1.1227838883153431,
+        "coverage_continuous": 0.9305899505973951,
+        "f_r_only": 1.1180595133711204,
+        "coverage_r_only": 0.9294092562763472,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 1515,
+      "r": 1.9000048806804597,
+      "predictions": {
+        "f_continuous": 1.2571609426859944,
+        "coverage_continuous": 0.9579528334607161,
+        "f_r_only": 1.2547027679418437,
+        "coverage_r_only": 0.9575496246873538,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 2.4,
+      "n": 950,
+      "r": 2.39938108206295,
+      "predictions": {
+        "f_continuous": 1.481420568462399,
+        "coverage_continuous": 0.983412277780396,
+        "f_r_only": 1.511600508772844,
+        "coverage_r_only": 0.985495781251591,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 3190,
+      "r": 1.1499965926077367,
+      "predictions": {
+        "f_continuous": 1.0387887579375328,
+        "coverage_continuous": 0.9070244575703137,
+        "f_r_only": 1.0427498013354712,
+        "coverage_r_only": 0.9082642867964703,
+        "b_threshold": 1.3413268807110112,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 1875,
+      "r": 1.5000000000000002,
+      "predictions": {
+        "f_continuous": 1.1228061782847216,
+        "coverage_continuous": 0.930595482528314,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 1169,
+      "r": 1.8996983237159448,
+      "predictions": {
+        "f_continuous": 1.2570422187671957,
+        "coverage_continuous": 0.9579334341997983,
+        "f_r_only": 1.2545751800644505,
+        "coverage_r_only": 0.957528607767717,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 30011,
+      "r": 1.1500065555486214,
+      "predictions": {
+        "f_continuous": 1.0387907204421514,
+        "coverage_continuous": 0.9070250751590776,
+        "f_r_only": 1.0427514419100798,
+        "coverage_r_only": 0.9082647975395828,
+        "b_threshold": 1.3413268807110112,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 17640,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.1228061782847214,
+        "coverage_continuous": 0.930595482528314,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 200,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 10994,
+      "r": 1.900039734176599,
+      "predictions": {
+        "f_continuous": 1.257174442322887,
+        "coverage_continuous": 0.9579550387961153,
+        "f_r_only": 1.2547172761374223,
+        "coverage_r_only": 0.9575520139935156,
+        "b_threshold": 1.3413268807110112,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 0.9,
+      "n": 13504,
+      "r": 0.9000047803086495,
+      "predictions": {
+        "f_continuous": 0.9728198692193907,
+        "coverage_continuous": 0.8843327836290564,
+        "f_r_only": 1.0091523866014955,
+        "coverage_r_only": 0.8973160982989112,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 8271,
+      "r": 1.149997828777762,
+      "predictions": {
+        "f_continuous": 1.0050436961432072,
+        "coverage_continuous": 0.8959087078916685,
+        "f_r_only": 1.0427500048913372,
+        "coverage_r_only": 0.9082643501675352,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 4861,
+      "r": 1.500075853271492,
+      "predictions": {
+        "f_continuous": 1.0701956204342573,
+        "coverage_continuous": 0.916494146384516,
+        "f_r_only": 1.118101191059503,
+        "coverage_r_only": 0.9294197437466505,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 3030,
+      "r": 1.9000048806804597,
+      "predictions": {
+        "f_continuous": 1.1761267005523681,
+        "coverage_continuous": 0.9428296595449599,
+        "f_r_only": 1.2547027679418437,
+        "coverage_r_only": 0.9575496246873538,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 2.4,
+      "n": 1899,
+      "r": 2.400012747489732,
+      "predictions": {
+        "f_continuous": 1.356866147749872,
+        "coverage_continuous": 0.971785725626487,
+        "f_r_only": 1.5119879495416608,
+        "coverage_r_only": 0.9855209557659586,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 6380,
+      "r": 1.1499965926077365,
+      "predictions": {
+        "f_continuous": 1.0050435088255762,
+        "coverage_continuous": 0.8959086433803249,
+        "f_r_only": 1.0427498013354712,
+        "coverage_r_only": 0.9082642867964703,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 3750,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.070178783079879,
+        "coverage_continuous": 0.9164892872563786,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 2337,
+      "r": 1.9001047197680248,
+      "predictions": {
+        "f_continuous": 1.1761574658126832,
+        "coverage_continuous": 0.9428361635378886,
+        "f_r_only": 1.2547443284411333,
+        "coverage_r_only": 0.9575564688430722,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 60023,
+      "r": 1.1499969757929824,
+      "predictions": {
+        "f_continuous": 1.0050435668898496,
+        "coverage_continuous": 0.8959086633774012,
+        "f_r_only": 1.0427498644332247,
+        "coverage_r_only": 0.908264306440083,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 35280,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.070178783079879,
+        "coverage_continuous": 0.9164892872563786,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 400,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 21989,
+      "r": 1.8999965293619911,
+      "predictions": {
+        "f_continuous": 1.176124127204368,
+        "coverage_continuous": 0.9428291154931558,
+        "f_r_only": 1.2546992916727382,
+        "coverage_r_only": 0.9575490521753391,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 0.9,
+      "n": 27008,
+      "r": 0.9000047803086495,
+      "predictions": {
+        "f_continuous": 0.954643196922731,
+        "coverage_continuous": 0.8773699883667196,
+        "f_r_only": 1.0091523866014955,
+        "coverage_r_only": 0.8973160982989112,
+        "b_threshold": 1.845628251855717,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 16542,
+      "r": 1.149997828777762,
+      "predictions": {
+        "f_continuous": 0.9791730783199512,
+        "coverage_continuous": 0.8866918070527672,
+        "f_r_only": 1.0427500048913372,
+        "coverage_r_only": 0.9082643501675352,
+        "b_threshold": 1.845628251855717,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 9723,
+      "r": 1.4999987107010122,
+      "predictions": {
+        "f_continuous": 1.0292637357537775,
+        "coverage_continuous": 0.9039879823758572,
+        "f_r_only": 1.1180803496058174,
+        "coverage_r_only": 0.9294144995146265,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 6060,
+      "r": 1.9000048806804597,
+      "predictions": {
+        "f_continuous": 1.1119878039885778,
+        "coverage_continuous": 0.927867703332572,
+        "f_r_only": 1.2547027679418437,
+        "coverage_r_only": 0.9575496246873538,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "clipped_normal",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 2.4,
+      "n": 3798,
+      "r": 2.400012747489732,
+      "predictions": {
+        "f_continuous": 1.2558891934682803,
+        "coverage_continuous": 0.957744637816442,
+        "f_r_only": 1.5119879495416608,
+        "coverage_r_only": 0.9855209557659586,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 12760,
+      "r": 1.1499965926077367,
+      "predictions": {
+        "f_continuous": 0.9791729352193889,
+        "coverage_continuous": 0.8866917543479178,
+        "f_r_only": 1.0427498013354712,
+        "coverage_r_only": 0.9082642867964703,
+        "b_threshold": 1.845628251855717,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 7500,
+      "r": 1.5000000000000002,
+      "predictions": {
+        "f_continuous": 1.029263957218231,
+        "coverage_continuous": 0.9039880538880904,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "bernoulli",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 4675,
+      "r": 1.899901489143371,
+      "predictions": {
+        "f_continuous": 1.1119627253317523,
+        "coverage_continuous": 0.9278612793679724,
+        "f_r_only": 1.2546597327071343,
+        "coverage_r_only": 0.9575425366894623,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.15,
+      "n": 120045,
+      "r": 1.1500017656408765,
+      "predictions": {
+        "f_continuous": 0.9791735340575736,
+        "coverage_continuous": 0.8866919749037105,
+        "f_r_only": 1.042750653163715,
+        "coverage_r_only": 0.908264551987626,
+        "b_threshold": 1.845628251855717,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.5,
+      "n": 70560,
+      "r": 1.5,
+      "predictions": {
+        "f_continuous": 1.029263957218231,
+        "coverage_continuous": 0.9039880538880904,
+        "f_r_only": 1.118080697916671,
+        "coverage_r_only": 0.9294145871609918,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "A_fixed_mu",
+      "distribution": "beta",
+      "replicates": 800,
+      "mu": 0.5,
+      "target_r": 1.9,
+      "n": 43978,
+      "r": 1.8999965293619914,
+      "predictions": {
+        "f_continuous": 1.1119857782204234,
+        "coverage_continuous": 0.9278671844440689,
+        "f_r_only": 1.2546992916727382,
+        "coverage_r_only": 0.9575490521753391,
+        "b_threshold": 1.845628251855717,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.15,
+      "n": 12923,
+      "r": 1.150017294837962,
+      "predictions": {
+        "f_continuous": 1.0824784165614951,
+        "coverage_continuous": 0.919978318270976,
+        "f_r_only": 1.042753210353371,
+        "coverage_r_only": 0.9082653480881697,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.5,
+      "n": 7596,
+      "r": 1.5000079671810826,
+      "predictions": {
+        "f_continuous": 1.1898589448813601,
+        "coverage_continuous": 0.9456721987865537,
+        "f_r_only": 1.118082850304661,
+        "coverage_r_only": 0.929415128769995,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.9,
+      "n": 4734,
+      "r": 1.9000801328689627,
+      "predictions": {
+        "f_continuous": 1.3584838029987505,
+        "coverage_continuous": 0.9719731341958182,
+        "f_r_only": 1.2547340931763904,
+        "coverage_r_only": 0.9575547833930276,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.15,
+      "n": 129,
+      "r": 1.1510420474881156,
+      "predictions": {
+        "f_continuous": 1.0827388408085217,
+        "coverage_continuous": 0.9200508920756105,
+        "f_r_only": 1.0429220960425816,
+        "coverage_r_only": 0.9083179130442585,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.5,
+      "n": 76,
+      "r": 1.4996131762893439,
+      "predictions": {
+        "f_continuous": 1.1897166896856417,
+        "coverage_continuous": 0.9456433682237702,
+        "f_r_only": 1.1179762205855295,
+        "coverage_r_only": 0.9293882932559714,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.9,
+      "n": 47,
+      "r": 1.9069403786663675,
+      "predictions": {
+        "f_continuous": 1.361794726546542,
+        "coverage_continuous": 0.972353367945173,
+        "f_r_only": 1.2575990051522896,
+        "coverage_r_only": 0.9580243465426515,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.15,
+      "n": 51694,
+      "r": 1.1499950479927117,
+      "predictions": {
+        "f_continuous": 1.0050432747694835,
+        "coverage_continuous": 0.8959085627724221,
+        "f_r_only": 1.042749546989592,
+        "coverage_r_only": 0.9082642076133955,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.5,
+      "n": 30384,
+      "r": 1.5000079671810826,
+      "predictions": {
+        "f_continuous": 1.070180551519405,
+        "coverage_continuous": 0.9164897976248887,
+        "f_r_only": 1.118082850304661,
+        "coverage_r_only": 0.929415128769995,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.9,
+      "n": 18938,
+      "r": 1.899979798604451,
+      "predictions": {
+        "f_continuous": 1.1761189718888283,
+        "coverage_continuous": 0.942828025554268,
+        "f_r_only": 1.2546923275102966,
+        "coverage_r_only": 0.9575479052172513,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.15,
+      "n": 517,
+      "r": 1.1499283152026523,
+      "predictions": {
+        "f_continuous": 1.0050331631549025,
+        "coverage_continuous": 0.8959050803288906,
+        "f_r_only": 1.0427385589526237,
+        "coverage_r_only": 0.9082607867602974,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.5,
+      "n": 304,
+      "r": 1.4996131762893439,
+      "predictions": {
+        "f_continuous": 1.070092937661431,
+        "coverage_continuous": 0.9164645093831674,
+        "f_r_only": 1.1179762205855295,
+        "coverage_r_only": 0.9293882932559714,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "clipped_normal",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.9,
+      "n": 189,
+      "r": 1.9018888721008635,
+      "predictions": {
+        "f_continuous": 1.1767076136460526,
+        "coverage_continuous": 0.9429523648024969,
+        "f_r_only": 1.2554876756897217,
+        "coverage_r_only": 0.9576787252332577,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.15,
+      "n": 9969,
+      "r": 1.1499821728589836,
+      "predictions": {
+        "f_continuous": 1.0824694963740917,
+        "coverage_continuous": 0.9199758314871642,
+        "f_r_only": 1.042747426914661,
+        "coverage_r_only": 0.9082635475885685,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.5,
+      "n": 5859,
+      "r": 1.500048002304123,
+      "predictions": {
+        "f_continuous": 1.1898733734390026,
+        "coverage_continuous": 0.9456751222793474,
+        "f_r_only": 1.1180936663882548,
+        "coverage_r_only": 0.9294178503876638,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 0.2,
+      "target_r": 1.9,
+      "n": 3652,
+      "r": 1.8999909025838582,
+      "predictions": {
+        "f_continuous": 1.3584408293767987,
+        "coverage_continuous": 0.971968169524557,
+        "f_r_only": 1.2546969495194424,
+        "coverage_r_only": 0.9575486664388897,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.15,
+      "n": 100,
+      "r": 1.1481983169296148,
+      "predictions": {
+        "f_continuous": 1.0820169160712059,
+        "coverage_continuous": 0.9198495779972617,
+        "f_r_only": 1.0424541097226336,
+        "coverage_r_only": 0.9081721948595785,
+        "b_threshold": 1.1434833028157758,
+        "universal": "acceptable",
+        "b_threshold_class": "conservative",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.5,
+      "n": 59,
+      "r": 1.4948268847108142,
+      "predictions": {
+        "f_continuous": 1.1879958636148384,
+        "coverage_continuous": 0.9452935997320273,
+        "f_r_only": 1.116687655456741,
+        "coverage_r_only": 0.9290633378445374,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 100,
+      "mu": 2.0,
+      "target_r": 1.9,
+      "n": 37,
+      "r": 1.8876264052894436,
+      "predictions": {
+        "f_continuous": 1.3525086982024026,
+        "coverage_continuous": 0.9712755254079282,
+        "f_r_only": 1.2495797423384278,
+        "coverage_r_only": 0.9566987888695158,
+        "b_threshold": 1.1434833028157758,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.15,
+      "n": 39875,
+      "r": 1.1499965926077365,
+      "predictions": {
+        "f_continuous": 1.0050435088255762,
+        "coverage_continuous": 0.8959086433803249,
+        "f_r_only": 1.0427498013354712,
+        "coverage_r_only": 0.9082642867964703,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.5,
+      "n": 23437,
+      "r": 1.5000160002560046,
+      "predictions": {
+        "f_continuous": 1.0701823345986499,
+        "coverage_continuous": 0.9164903122158381,
+        "f_r_only": 1.1180850205159643,
+        "coverage_r_only": 0.9294156748604574,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 0.2,
+      "target_r": 1.9,
+      "n": 14608,
+      "r": 1.8999909025838582,
+      "predictions": {
+        "f_continuous": 1.176122393395848,
+        "coverage_continuous": 0.9428287489325891,
+        "f_r_only": 1.2546969495194424,
+        "coverage_r_only": 0.9575486664388897,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.15,
+      "n": 399,
+      "r": 1.149636261534311,
+      "predictions": {
+        "f_continuous": 1.0049889199254354,
+        "coverage_continuous": 0.8958898418569792,
+        "f_r_only": 1.0426904839454132,
+        "coverage_r_only": 0.9082458185924007,
+        "b_threshold": 1.573401025172459,
+        "universal": "acceptable",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.5,
+      "n": 234,
+      "r": 1.5012014419226918,
+      "predictions": {
+        "f_continuous": 1.0704456130369633,
+        "coverage_continuous": 0.9165662653494904,
+        "f_r_only": 1.1184055171325735,
+        "coverage_r_only": 0.9294962834154918,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "acceptable",
+        "continuous_class": "acceptable"
+      }
+    },
+    {
+      "block": "M_fixed_B",
+      "distribution": "bernoulli",
+      "replicates": 400,
+      "mu": 2.0,
+      "target_r": 1.9,
+      "n": 146,
+      "r": 1.9005113767485542,
+      "predictions": {
+        "f_continuous": 1.1762827988401743,
+        "coverage_continuous": 0.9428626534631277,
+        "f_r_only": 1.2549136493049875,
+        "coverage_r_only": 0.9575843428455602,
+        "b_threshold": 1.573401025172459,
+        "universal": "conservative",
+        "b_threshold_class": "conservative",
+        "continuous_class": "conservative"
+      }
+    }
+  ],
+  "development_sources": {
+    "benchmarks/coverage_mu_sweep.json": "05863531158104b12db0d616bbf12d0990502914c05709e244e277fc5ace5cd9",
+    "benchmarks/coverage_b_sweep.json": "14f7c4a9d73d89400fefbc9de84daf9802766c58dce4f7b0b365fa0fc51b80df",
+    "benchmarks/coverage_n_sweep.json": "083a55daab3a6a142ed98d9136b4e4ac038819fa0821bc13603a60b28124c1e5",
+    "benchmarks/coverage_validation.json": "daf36e6d2d14af1c1b2dd1ba45e38526c202b4f5ab5501bbac1dcca61fde6ad1"
+  },
+  "development_cells": [
+    {
+      "source": "mu_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 200,
+      "mu": 0.3,
+      "r": 2.756098817499891,
+      "f": 1.67273504452204,
+      "coverage": 0.991,
+      "trials": 1000,
+      "asymptotic_coverage": 0.99
+    },
+    {
+      "source": "mu_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 200,
+      "mu": 1.0,
+      "r": 0.8268296452499674,
+      "f": 0.9779710055047082,
+      "coverage": 0.895,
+      "trials": 1000,
+      "asymptotic_coverage": 0.976
+    },
+    {
+      "source": "mu_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 200,
+      "mu": 3.0,
+      "r": 0.2756098817499891,
+      "f": 1.0004831924470285,
+      "coverage": 0.902,
+      "trials": 1000,
+      "asymptotic_coverage": 0.97
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 50,
+      "mu": 0.3,
+      "r": 1.3780494087499455,
+      "f": 1.252608685419097,
+      "coverage": 0.95,
+      "trials": 1000,
+      "asymptotic_coverage": 0.99
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 100,
+      "mu": 0.3,
+      "r": 1.9488561634743977,
+      "f": 1.4117241116886716,
+      "coverage": 0.981,
+      "trials": 1000,
+      "asymptotic_coverage": 0.995
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 200,
+      "mu": 0.3,
+      "r": 2.756098817499891,
+      "f": 1.6661230642695715,
+      "coverage": 0.993,
+      "trials": 1000,
+      "asymptotic_coverage": 0.989
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 500,
+      "mu": 0.3,
+      "r": 4.357774859898196,
+      "f": 2.1805528586928586,
+      "coverage": 0.999,
+      "trials": 1000,
+      "asymptotic_coverage": 0.988
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 1000,
+      "mu": 0.3,
+      "r": 6.1628243086365435,
+      "f": 2.719994333770649,
+      "coverage": 1.0,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 50,
+      "mu": 1.0,
+      "r": 0.4134148226249837,
+      "f": 1.0200559186385223,
+      "coverage": 0.902,
+      "trials": 1000,
+      "asymptotic_coverage": 0.984
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 100,
+      "mu": 1.0,
+      "r": 0.5846568490423194,
+      "f": 0.9866466538960647,
+      "coverage": 0.888,
+      "trials": 1000,
+      "asymptotic_coverage": 0.982
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 200,
+      "mu": 1.0,
+      "r": 0.8268296452499674,
+      "f": 0.9743437582325076,
+      "coverage": 0.887,
+      "trials": 1000,
+      "asymptotic_coverage": 0.979
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 500,
+      "mu": 1.0,
+      "r": 1.307332457969459,
+      "f": 1.0087110894259876,
+      "coverage": 0.891,
+      "trials": 1000,
+      "asymptotic_coverage": 0.979
+    },
+    {
+      "source": "b_sweep",
+      "distribution": "clipped_normal",
+      "n": 2000,
+      "replicates": 1000,
+      "mu": 1.0,
+      "r": 1.8488472925909631,
+      "f": 1.0885453952999584,
+      "coverage": 0.923,
+      "trials": 1000,
+      "asymptotic_coverage": 0.977
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 50,
+      "mu": 0.3,
+      "r": 2.756098817499891,
+      "f": 2.0760188507945805,
+      "coverage": 0.997,
+      "trials": 1000,
+      "asymptotic_coverage": 0.982
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 200,
+      "mu": 0.3,
+      "r": 5.512197634999782,
+      "f": 3.1051149114393737,
+      "coverage": 1.0,
+      "trials": 1000,
+      "asymptotic_coverage": 0.981
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 500,
+      "mu": 0.3,
+      "r": 8.715549719796392,
+      "f": 4.212146216508925,
+      "coverage": 1.0,
+      "trials": 1000,
+      "asymptotic_coverage": 0.98
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 50,
+      "mu": 1.0,
+      "r": 0.8268296452499674,
+      "f": 1.0450063444449709,
+      "coverage": 0.89,
+      "trials": 1000,
+      "asymptotic_coverage": 0.991
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 200,
+      "mu": 1.0,
+      "r": 1.6536592904999348,
+      "f": 1.1678049651126234,
+      "coverage": 0.939,
+      "trials": 1000,
+      "asymptotic_coverage": 0.98
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 500,
+      "replicates": 500,
+      "mu": 1.0,
+      "r": 2.614664915938918,
+      "f": 1.4222772779355262,
+      "coverage": 0.981,
+      "trials": 1000,
+      "asymptotic_coverage": 0.981
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 50,
+      "mu": 0.3,
+      "r": 0.6162824308636544,
+      "f": 1.0170599405168512,
+      "coverage": 0.893,
+      "trials": 1000,
+      "asymptotic_coverage": 0.977
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 200,
+      "mu": 0.3,
+      "r": 1.2325648617273088,
+      "f": 1.0364907630009048,
+      "coverage": 0.906,
+      "trials": 1000,
+      "asymptotic_coverage": 0.977
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 500,
+      "mu": 0.3,
+      "r": 1.9488561634743982,
+      "f": 1.1748372618301575,
+      "coverage": 0.946,
+      "trials": 1000,
+      "asymptotic_coverage": 0.977
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 50,
+      "mu": 1.0,
+      "r": 0.18488472925909633,
+      "f": 1.0293563662998018,
+      "coverage": 0.893,
+      "trials": 1000,
+      "asymptotic_coverage": 0.977
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 200,
+      "mu": 1.0,
+      "r": 0.36976945851819265,
+      "f": 0.99718144142632,
+      "coverage": 0.9,
+      "trials": 1000,
+      "asymptotic_coverage": 0.973
+    },
+    {
+      "source": "n_sweep",
+      "distribution": "clipped_normal",
+      "n": 10000,
+      "replicates": 500,
+      "mu": 1.0,
+      "r": 0.5846568490423194,
+      "f": 0.9867974414053247,
+      "coverage": 0.899,
+      "trials": 1000,
+      "asymptotic_coverage": 0.969
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 4273,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999808459350979,
+      "f": 0.9925568574310613,
+      "coverage": 0.877,
+      "trials": 1000,
+      "asymptotic_coverage": 0.986
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 4273,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999808459350979,
+      "f": 0.9711097957740014,
+      "coverage": 0.883,
+      "trials": 1000,
+      "asymptotic_coverage": 0.968
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 2735,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.9999248690344783,
+      "f": 1.024824665990729,
+      "coverage": 0.917,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 2735,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.9999248690344783,
+      "f": 0.9758650775996164,
+      "coverage": 0.907,
+      "trials": 1000,
+      "asymptotic_coverage": 0.974
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1899,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.200006373744866,
+      "f": 1.0734464477404195,
+      "coverage": 0.915,
+      "trials": 1000,
+      "asymptotic_coverage": 0.986
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1899,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.200006373744866,
+      "f": 0.9943925918930454,
+      "coverage": 0.891,
+      "trials": 1000,
+      "asymptotic_coverage": 0.979
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.300040184093388,
+      "f": 1.11205019767052,
+      "coverage": 0.91,
+      "trials": 1000,
+      "asymptotic_coverage": 0.98
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1618,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.300040184093388,
+      "f": 1.0190899220684126,
+      "coverage": 0.899,
+      "trials": 1000,
+      "asymptotic_coverage": 0.972
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1395,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.400099599390244,
+      "f": 1.1554424579606883,
+      "coverage": 0.919,
+      "trials": 1000,
+      "asymptotic_coverage": 0.983
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1395,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.400099599390244,
+      "f": 1.0305845849857653,
+      "coverage": 0.904,
+      "trials": 1000,
+      "asymptotic_coverage": 0.972
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1068,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.6001489423468005,
+      "f": 1.2412781495531036,
+      "coverage": 0.949,
+      "trials": 1000,
+      "asymptotic_coverage": 0.984
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 1068,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.6001489423468005,
+      "f": 1.0906243120688448,
+      "coverage": 0.916,
+      "trials": 1000,
+      "asymptotic_coverage": 0.978
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 684,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.9994842350524584,
+      "f": 1.4390921297114492,
+      "coverage": 0.974,
+      "trials": 1000,
+      "asymptotic_coverage": 0.987
+    },
+    {
+      "source": "validation",
+      "distribution": "clipped_normal",
+      "n": 684,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.9994842350524584,
+      "f": 1.2159863848299612,
+      "coverage": 0.95,
+      "trials": 1000,
+      "asymptotic_coverage": 0.981
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 3296,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999876743589327,
+      "f": 0.9923877978406668,
+      "coverage": 0.884,
+      "trials": 1000,
+      "asymptotic_coverage": 0.982
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 3296,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999876743589327,
+      "f": 0.9758030631736279,
+      "coverage": 0.897,
+      "trials": 1000,
+      "asymptotic_coverage": 0.967
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 2109,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.0000889007424967,
+      "f": 1.0242988136877897,
+      "coverage": 0.9,
+      "trials": 1000,
+      "asymptotic_coverage": 0.984
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 2109,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.0000889007424967,
+      "f": 0.976266755866726,
+      "coverage": 0.889,
+      "trials": 1000,
+      "asymptotic_coverage": 0.975
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1465,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.199936005119545,
+      "f": 1.0786411499438961,
+      "coverage": 0.92,
+      "trials": 1000,
+      "asymptotic_coverage": 0.983
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1465,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.199936005119545,
+      "f": 0.9984787985758254,
+      "coverage": 0.898,
+      "trials": 1000,
+      "asymptotic_coverage": 0.972
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1248,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.3000785849028806,
+      "f": 1.1078794902442903,
+      "coverage": 0.926,
+      "trials": 1000,
+      "asymptotic_coverage": 0.988
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1248,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.3000785849028806,
+      "f": 1.0135255258407072,
+      "coverage": 0.908,
+      "trials": 1000,
+      "asymptotic_coverage": 0.987
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1076,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.4001377388429832,
+      "f": 1.1438622794917332,
+      "coverage": 0.923,
+      "trials": 1000,
+      "asymptotic_coverage": 0.984
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 1076,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4001377388429832,
+      "f": 1.0350919422619105,
+      "coverage": 0.902,
+      "trials": 1000,
+      "asymptotic_coverage": 0.968
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 824,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.5999753487178654,
+      "f": 1.236378966644491,
+      "coverage": 0.942,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 824,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.5999753487178654,
+      "f": 1.0870364169978493,
+      "coverage": 0.922,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 527,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 2.00065217070819,
+      "f": 1.4340864100739865,
+      "coverage": 0.983,
+      "trials": 1000,
+      "asymptotic_coverage": 0.99
+    },
+    {
+      "source": "validation",
+      "distribution": "bernoulli",
+      "n": 527,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 2.00065217070819,
+      "f": 1.2187193832394259,
+      "coverage": 0.951,
+      "trials": 1000,
+      "asymptotic_coverage": 0.986
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 31008,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 0.7999975812656934,
+      "f": 0.9927585378887434,
+      "coverage": 0.892,
+      "trials": 1000,
+      "asymptotic_coverage": 0.979
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 31008,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 0.7999975812656934,
+      "f": 0.970138089788387,
+      "coverage": 0.895,
+      "trials": 1000,
+      "asymptotic_coverage": 0.972
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 19845,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.0,
+      "f": 1.0288192696633665,
+      "coverage": 0.917,
+      "trials": 1000,
+      "asymptotic_coverage": 0.984
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 19845,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.0,
+      "f": 0.9770819508504395,
+      "coverage": 0.904,
+      "trials": 1000,
+      "asymptotic_coverage": 0.976
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 13781,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.20001088450183,
+      "f": 1.0789710499942897,
+      "coverage": 0.919,
+      "trials": 1000,
+      "asymptotic_coverage": 0.988
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 13781,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.20001088450183,
+      "f": 1.0022000620200866,
+      "coverage": 0.9,
+      "trials": 1000,
+      "asymptotic_coverage": 0.972
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 11743,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.299978055481335,
+      "f": 1.1196475430756971,
+      "coverage": 0.932,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 11743,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.299978055481335,
+      "f": 1.0142941481391812,
+      "coverage": 0.901,
+      "trials": 1000,
+      "asymptotic_coverage": 0.973
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 10125,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.4,
+      "f": 1.150675047059817,
+      "coverage": 0.932,
+      "trials": 1000,
+      "asymptotic_coverage": 0.985
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 10125,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.4,
+      "f": 1.0346166154058836,
+      "coverage": 0.911,
+      "trials": 1000,
+      "asymptotic_coverage": 0.976
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 7752,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 1.5999951625313868,
+      "f": 1.2373147805013367,
+      "coverage": 0.943,
+      "trials": 1000,
+      "asymptotic_coverage": 0.983
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 7752,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 1.5999951625313868,
+      "f": 1.0890400991032538,
+      "coverage": 0.917,
+      "trials": 1000,
+      "asymptotic_coverage": 0.975
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 4961,
+      "replicates": 100,
+      "mu": 0.5,
+      "r": 2.000050392431065,
+      "f": 1.4328241673096935,
+      "coverage": 0.971,
+      "trials": 1000,
+      "asymptotic_coverage": 0.982
+    },
+    {
+      "source": "validation",
+      "distribution": "beta",
+      "n": 4961,
+      "replicates": 400,
+      "mu": 1.0,
+      "r": 2.000050392431065,
+      "f": 1.2214923599288057,
+      "coverage": 0.94,
+      "trials": 1000,
+      "asymptotic_coverage": 0.976
+    }
+  ]
+}
