@@ -62,6 +62,13 @@ to them.
   was 2.2× faster on continuous data. The faster backend depends on the platform.
 - **Rosetta.** The earlier Rosetta 2 (x86-64) environment is about 1.3× slower
   end-to-end than native arm64.
+- **Fixed-noise diagnostic (μ = 0.3, n = 2,000).** In the B sweep, the calibrated
+  per-replicate noise grows as √B. Holding it instead at its B = 200 value reverses
+  the pattern: from B = 50 to B = 1,000, mean width *falls* 34% (coverage 99.7% →
+  97.3%) instead of rising 117% (95.0% → 100%). The widening therefore tracks the
+  calibration's noise growth, not the extra replicates. This is a diagnostic: the
+  fixed-noise cells do not have a matched privacy level. See
+  [FIXED_NOISE_RESULTS.md](FIXED_NOISE_RESULTS.md).
 
 ## 2. Summary table
 
@@ -74,6 +81,7 @@ to them.
 | Cross-distribution validation | 42 | 42,000 | r ≤ 1.3 rule right in 30 of 42; width inflation the same across distributions within 0.012; B effect found |
 | Held-out rule test | 79 | 157,000 | f(r, B) model: f RMSE 0.020, coverage RMSE 1.1 pt, 69 of 70 cells classified correctly; universal rule 64, B-threshold 63 |
 | Penalty mechanism (exploratory) | 10 × 3 penalties | 10,000 releases | Scaling the penalty with B removes most of the B dependence; without the penalty, intervals undercover |
+| Fixed-noise diagnostic (n=2000, μ=0.3) | 3 B × 2 conditions | 6,000 (2,000 new) | Fixed per-replicate SD: width −34% from B=50 to 1000 (99.7% → 97.3%); calibrated: +117% (95.0% → 100%) |
 | Throughput (native arm64) | 40 × 2 backends | 4,800 timed inferences | NumPy end-to-end: discrete 4.3–7.4 ms at every size; continuous 4.3–261 ms, growing with n·B; fit 3.9–5.1 ms |
 | Throughput (Rosetta x86-64) | 40 | 2,400 timed inferences | About 1.3× slower than native end-to-end (fit 1.28–1.33×) |
 
@@ -89,6 +97,9 @@ to them.
   *different* random streams: the μ sweep and the B sweep's matched grid.
 - The penalty experiment reuses 10 held-out configurations with a new seed and
   three penalties.
+- The fixed-noise diagnostic is counted separately and is not in the totals
+  above. Its calibrated cells and its B = 200 fixed-noise cell replay B-sweep cells
+  exactly, so it adds 2,000 distinct trials in two new noise settings.
 
 ## 3. Baseline reproduction
 
@@ -126,6 +137,29 @@ All three sweeps use `clip(N(.5, 1), 0, 1)` (σₓ = 0.4303), seed 20261021, and
     *more* conservative. At μ=0.3, coverage goes from 95.0% (B=50) to 100%
     (B=1000).
   - At μ=1, B ≤ 500 stays near 90%; B=1000 gives 92.3%.
+  - **Fixed-noise diagnostic** ([details](FIXED_NOISE_RESULTS.md)). The B sweep
+    fixes μ, so the per-replicate noise SD rises with B (0.013, 0.027 and 0.059 at
+    B = 50, 200 and 1,000). At fixed n that is 1.38, 2.76 and 6.16 times the
+    sampling SE of the mean (0.0096). The diagnostic instead fixes the SD at 0.027
+    for every B, which is equivalent to μ_eff = 0.3·√(B/200). Each trial reuses
+    the same datasets, bootstrap draws and standard-normal draws; only the scale
+    changes.
+
+    | Condition | B | Noise SD | Coverage [95% exact CI] | Mean width |
+    | --- | ---: | ---: | --- | ---: |
+    | Calibrated (μ = 0.3) | 50 | 0.0133 | 95.0% [93.5, 96.3] | 0.0397 |
+    | Calibrated (μ = 0.3) | 200 | 0.0265 | 99.3% [98.6, 99.7] | 0.0527 |
+    | Calibrated (μ = 0.3) | 1000 | 0.0593 | 100% [99.6, 100] | 0.0861 |
+    | Fixed noise | 50 | 0.0265 | 99.7% [99.1, 99.9] | 0.0658 |
+    | Fixed noise | 200 | 0.0265 | 99.3% [98.6, 99.7] | 0.0527 |
+    | Fixed noise | 1000 | 0.0265 | 97.3% [96.1, 98.2] | 0.0433 |
+
+    With noise fixed, more replicates narrow the interval: width fell 34% and was
+    smaller in all 1,000 paired trials at B = 1,000. Under the calibration, width
+    rose 117%. No fit failed. The calibrated cells reproduce `coverage_b_sweep.json`
+    and every per-trial endpoint exactly. Because the privacy level is not matched
+    across B, this separates the two factors but does not by itself justify a
+    change to the method.
 
 - **Sample size** (n ∈ {500, 2000, 10000} × B ∈ {50, 200, 500} × μ ∈ {0.3, 1}):
   - A larger n restores nominal coverage. At μ=0.3, n=10,000, coverage is 89.3%
@@ -633,6 +667,7 @@ python -m benchmarks.coverage_mu_sweep --trials 1000
 python -m benchmarks.coverage_b_sweep --trials 1000
 python -m benchmarks.coverage_n_sweep --trials 1000
 python -m benchmarks.coverage_validation --trials 1000
+python -m benchmarks.coverage_fixed_noise --trials 1000   # ~47 s; checks itself against coverage_b_sweep.json
 
 # Phase 6: rules were frozen once (the command refuses to overwrite the frozen file)
 python -m benchmarks.coverage_rules            # dry run: prints the fitted rules
@@ -684,7 +719,12 @@ Re-running a coverage script reproduces every non-timing field.
     `python -m pytest` and plain `pytest`.
   - The one native warning is a SciPy `binom_isf` overflow inside the existing
     `test_accounting.py`, which was not modified.
-  - `cargo test` passes: 2 Rust unit tests..
+  - `cargo test` passes: 2 Rust unit tests.
+- **Fixed-noise diagnostic.** At B = 200 both conditions give identical endpoints
+  and coverage indicators in all 1,000 trials. In 25 trials per B, each release
+  equals the bootstrap means plus σ times the same standard normals, exactly. The
+  calibrated cells match `coverage_b_sweep.json`, and all 3,000 per-trial
+  endpoints match the B sweep's trial CSV with a maximum difference of 0.
 - **Unexpected results investigated.** I reviewed every unexpected numerical
   result:
   - Rust slower on arm64: confirmed as an arm64 release build, and reproduced
@@ -704,6 +744,7 @@ Re-running a coverage script reproduces every non-timing field.
 - [throughput.py](throughput.py)
 - [plot_coverage_heldout.py](plot_coverage_heldout.py)
 - [plot_throughput.py](plot_throughput.py)
+- [coverage_fixed_noise.py](coverage_fixed_noise.py)
 
 **Changed script.** [coverage_validation.py](coverage_validation.py) gained
 optional `seed`/`start` arguments. Its defaults are unchanged.
@@ -717,6 +758,8 @@ optional `seed`/`start` arguments. Its defaults are unchanged.
 - [throughput_native.json](throughput_native.json)
 - [throughput_rosetta.json](throughput_rosetta.json)
 - [rust_sampling_arm64.json](rust_sampling_arm64.json)
+- [coverage_fixed_noise.json](coverage_fixed_noise.json), described in
+  [FIXED_NOISE_RESULTS.md](FIXED_NOISE_RESULTS.md)
 
 **New figures.** `figures/heldout_*.png` and `figures/throughput_*.png`.
 

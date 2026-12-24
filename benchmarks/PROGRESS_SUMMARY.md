@@ -29,6 +29,8 @@ for review. Full report:
 
    The primary measurements come from a new isolated native arm64 environment.
    The existing Rosetta environment was kept for comparison.
+6. **A fixed-noise diagnostic** of the B sweep at μ = 0.3, n = 2,000
+   ([FIXED_NOISE_RESULTS.md](FIXED_NOISE_RESULTS.md)).
 
 **Volume.** 243,000 coverage trials were run, of which **234,000 are distinct**
 across **144 distinct (distribution, n, B, μ) configurations**. The rest are
@@ -45,6 +47,12 @@ inferences plus memory, thread and process runs.
     (at r ≈ 1.9).
   - An exploratory refit points to the deconvolution's fixed penalty, whose
     relative weight falls as 1/B, as the main cause.
+- **Why more replicates widened intervals.** At fixed μ the calibrated
+  per-replicate noise SD grows as √B: 1.38, 2.76 and 6.16 times the sampling SE
+  at B = 50, 200 and 1,000. Holding it at the B = 200 value on the same draws,
+  width fell 34% from B = 50 to B = 1,000 (coverage 99.7% → 97.3%), instead of
+  rising 117% (95.0% → 100%). This is a diagnostic, since privacy is not matched
+  across B in the fixed-noise cells.
 - **Held-out performance.**
   - The frozen two-variable model predicted width inflation with RMSE 0.020
     (r-only model: 0.109) and coverage with RMSE 1.1 points.
@@ -106,4 +114,5 @@ inferences plus memory, thread and process runs.
 - `benchmarks/coverage_rules_frozen.json`
 - `benchmarks/coverage_heldout.json`
 - `benchmarks/throughput_native.json`
+- `benchmarks/FIXED_NOISE_RESULTS.md` and `benchmarks/coverage_fixed_noise.json`
 - figures: `benchmarks/figures/heldout_*.png` and `throughput_*.png`

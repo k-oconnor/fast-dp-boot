@@ -38,7 +38,9 @@ conservative (99.1%) and its width advantage narrowed; see
 [the privacy-level sweep](benchmarks/MU_SWEEP_RESULTS.md). Raising B makes this
 worse because calibrated per-replicate noise grows as sqrt(B). At mu=.3, coverage
 went from 95.0% at B=50 to 100% at B=1000. See
-[the replicate-count sweep](benchmarks/B_SWEEP_RESULTS.md). Larger n does help.
+[the replicate-count sweep](benchmarks/B_SWEEP_RESULTS.md). A diagnostic that holds
+the per-replicate noise at its B=200 value instead reverses this: width fell 34%
+from B=50 to B=1000. See [the fixed-noise diagnostic](benchmarks/FIXED_NOISE_RESULTS.md). Larger n does help.
 At mu=.3 and n=10,000, coverage was 89.3% (B=50) and 90.6% (B=200), with
 deconvolution about 30% narrower than Algorithm 2. Near-nominal cells had
 noise-to-sampling ratio 1.125*sqrt(B)/(sqrt(n)*mu*sd(x)) <= 1.3; see
@@ -49,9 +51,12 @@ mattered at fixed ratio, but larger B tolerated a higher ratio; see
 [the noise-ratio validation](benchmarks/VALIDATION_RESULTS.md).
 A held-out test with rules frozen in advance (79 new configurations, 157,000
 trials) confirmed that B matters at fixed ratio while mu does not. A width model in
-both the ratio and B predicted coverage within about 1 point. Native arm64 throughput,
-scaling and memory measurements are in
-[the final benchmark report](benchmarks/FINAL_BENCHMARK_REPORT.md).
+both the ratio and B predicted coverage within about 1 point.
+
+**Benchmark report.** All coverage, validation, throughput, scaling and memory
+results, with reproduction commands, are collected in
+[the final benchmark report](benchmarks/FINAL_BENCHMARK_REPORT.md); a short
+overview is in [the progress summary](benchmarks/PROGRESS_SUMMARY.md).
 
 ## Install and use
 
